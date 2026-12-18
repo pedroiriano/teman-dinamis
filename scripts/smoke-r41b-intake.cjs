@@ -235,7 +235,13 @@ async function main() {
     crossBody.ticket = ticketChange(crossBody.ticket, (ticket) => { ticket.expires = new Date(Date.now() - 3600000).toISOString(); });
     // Seed merepresentasikan commit terdahulu dan tiketnya kini kedaluwarsa.
     const responseID = randomUUID(), past = query("SELECT (date_trunc('month',now())-interval '1 second')::text");
-    const hash = createHash('sha256').update(JSON.stringify({ Version: crossBody.version, Hash: crossBody.version_hash, Answers: crossBody.answers })).digest('hex');
+    const hash = createHash('sha256').update(JSON.stringify({
+      Version: crossBody.version,
+      Hash: crossBody.version_hash,
+      Answers: crossBody.answers,
+      ...(crossBody.pdp_consent_accepted ? { Consent: true } : {}),
+      ...(crossBody.pdp_notice_hash ? { Notice: crossBody.pdp_notice_hash } : {}),
+    })).digest('hex');
     const ticketHash = createHash('sha256').update(crossBody.ticket).digest('hex');
     const receipt = { id: responseID, form_id: cross, version: 1, received_at: new Date(past).toISOString().replace('.000Z', 'Z'), retry_until: new Date(new Date(past).getTime() + 30 * 86400000).toISOString().replace('.000Z', 'Z') };
     query("BEGIN; INSERT INTO submission.responses(received_at,id,form_id,entity_id,unit_id,version,version_hash,answers) VALUES('" + past + "','" + responseID + "','" + cross + "','" + entity + "','" + unit1 + "',1,'" + crossBody.version_hash + "','" + JSON.stringify(crossBody.answers) + "'); INSERT INTO submission.intake_ledger VALUES('" + cross + "','" + crossBody.request_id + "','" + entity + "','" + unit1 + "','" + ticketHash + "','" + hash + "','" + JSON.stringify(receipt) + "','" + receipt.retry_until + "'); UPDATE submission.form_gates SET accepted_count=1 WHERE form_id='" + cross + "'; COMMIT;");
