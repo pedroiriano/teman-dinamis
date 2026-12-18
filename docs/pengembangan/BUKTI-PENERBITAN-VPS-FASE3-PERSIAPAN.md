@@ -11,11 +11,11 @@
 | Keutuhan data nyata Dev | **PASS.** Jumlah baris sesudah promosi identik dengan pra-promosi: `14` entitas, `6` akun, `5` draf, `3` respons, `0` aset. |
 | Endpoint Dev & `X-Request-ID` tunggal | **PASS.** Uji `http://127.0.0.1:18081` lulus pada 9/9 endpoint: `/`, `/api/iam/health/ready`, `/api/forms/health/ready`, `/manifest.webmanifest`, `/sw.js`, `/favicon.svg` → `200`; `/api/iam/session` → `401`; `/metrics`, `/api/iam/metrics` → `404` — seluruhnya dengan **persis 1 header `X-Request-ID`**. Runtime aktual: `PostgreSQL 18.7`, `ClamAV 1.5.5/28215`, `Nginx 1.31.10`. |
 | Repositori GitHub & audit nol-secret | **PASS.** `.gitignore` diperketat memblokir `.local/`, `.env*`, `docs/kredensial/`, `kredensial-sa.txt`, kunci privat, dan dump database. Audit otomatis memverifikasi tidak ada file rahasia maupun kata sandi yang masuk commit sebelum push ke `https://github.com/pedroiriano/teman-dinamis`. |
+| Protected CI GitHub Actions | **PASS (19/19 langkah lulus, `8m15s`).** Workflow `Fondasi Teman Dinamis` (`.github/workflows/f12-local.yml`, run `#50255844848`, revisi `e2e7055`) lulus penuh di runner bersih `ubuntu-latest`: uji kontrak Go `1.27.5`, build 8 image, `smoke-local`, `smoke-iam` (RLS IAM v4), `smoke-drafts`, `R1.1`, `R1.3`, `R2.1`, `R2.2`, `R3.1`, `R3.2`, `R3.3`, `R3.4`, `smoke-schema`, migrasi publikasi, `smoke-publication`, `R4.1a` (gRPC+mTLS), dan `R4.1b` (intake+kuota+partisi+PDP). **Branch Protection** aktif pada branch `main` (wajib check `local-stack` lulus, `enforce_admins: true`, larang *force push* & hapus branch). |
 | Dokumentasi awam & Paket UAT | **PASS.** [README.md](../../README.md) diperbarui agar ringkas dan mudah dipahami orang awam; [Paket UAT 5 Peran & Audit Screen Reader](PAKET-UAT-DAN-SCREEN-READER.md) tersedia siap pakai. |
 
 ## Gerbang tersisa menuju GO Produksi
 
-1. Aktifkan *Branch Protection* pada branch `main` di GitHub dengan status check `Fondasi Teman Dinamis` wajib lulus.
-2. Siapkan reverse proxy HTTPS (port `80/443`) pada domain resmi publik + lingkungan *staging* terdistribusi untuk uji kapasitas target `10.000 submit/detik` & gladi DR lintas-host.
-3. Tetapkan keputusan & kredensial pihak ketiga (`BLOCKED_POLICY` KMS/KEK & retensi UU PDP data nyata, `BLOCKED_IDP`, `BLOCKED_PROVIDER`).
-4. Laksanakan dan tandatangani [Paket UAT 5 Peran & Audit Screen Reader](PAKET-UAT-DAN-SCREEN-READER.md).
+1. Siapkan reverse proxy HTTPS (port `80/443`) pada domain resmi publik + lingkungan *staging* terdistribusi untuk uji kapasitas target `10.000 submit/detik` & gladi DR lintas-host.
+2. Tetapkan keputusan & kredensial pihak ketiga (`BLOCKED_POLICY` KMS/KEK & retensi UU PDP data nyata, `BLOCKED_IDP`, `BLOCKED_PROVIDER`).
+3. Laksanakan dan tandatangani [Paket UAT 5 Peran & Audit Screen Reader](PAKET-UAT-DAN-SCREEN-READER.md).
