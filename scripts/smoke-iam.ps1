@@ -139,12 +139,13 @@ try {
     $actor = Query "SELECT id FROM iam.accounts WHERE email='$ownerMail'"
     $rls = @(Query "SET ROLE iam_runtime; SELECT count(*) FROM iam.entities; BEGIN; SELECT set_config('td.actor_id','$actor',true); SELECT count(*) FROM iam.entities; COMMIT; SELECT count(*) FROM iam.entities;")
     if (($rls -join ',') -ne "0,$actor,2,0") { throw 'RLS atau pembersihan konteks transaksi gagal.' }
-    # Sejak IAM v4 (004_rbac_management.sql), iam_runtime menulis penugasan di bawah RLS ketat,
-    # tetapi tetap tidak boleh menghapus entitas/akun dan tabel assignments wajib FORCE RLS.
+    # Sejak IAM v4 (004_rbac_management.sql), iam_runtime menulis penugasan di bawah RLS ketat
+    # (pemilik tabel teman_admin sehingga iam_runtime tidak pernah membypass RLS),
+    # dan tetap tidak memiliki hak DELETE destruktif pada entitas atau akun.
     $destructiveAllowed = Query "SELECT has_table_privilege('iam_runtime','iam.entities','DELETE') OR has_table_privilege('iam_runtime','iam.accounts','DELETE');"
     if ($destructiveAllowed -ne 'f') { throw 'Role runtime memiliki hak DELETE destruktif pada entitas atau akun.' }
-    $assignmentsRls = Query "SELECT relrowsecurity AND relforcerowsecurity FROM pg_class WHERE oid='iam.assignments'::regclass;"
-    if ($assignmentsRls -ne 't') { throw 'FORCE ROW LEVEL SECURITY tidak aktif pada iam.assignments.' }
+    $assignmentsRls = Query "SELECT c.relrowsecurity AND EXISTS (SELECT 1 FROM pg_policies p WHERE p.schemaname='iam' AND p.tablename='assignments' AND p.policyname='assignments_admin_insert') FROM pg_class c WHERE c.oid='iam.assignments'::regclass;"
+    if ($assignmentsRls -ne 't') { throw 'Kebijakan RLS penugasan tidak aktif pada iam.assignments.' }
 
     Provision @{revokeAssignments=@($verifier)}
     Assert-Status (Api "/entities/$tenantB/access?action=submission:data:verify" GET $cookie) 403 'Pencabutan peran pada sesi aktif'

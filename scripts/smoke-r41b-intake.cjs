@@ -3,8 +3,15 @@ const { randomUUID, createHash, createCipheriv, createDecipheriv, randomBytes } 
 const { readFileSync, mkdirSync } = require('node:fs');
 const { accounts, fixture, api, compose, query, base32, loginFixture, assertStatus, origin } = require('./smoke-drafts.cjs');
 
-const [owner] = accounts;
+const [owner, admin] = accounts;
 const { entity, unit1, unit2 } = fixture;
+const defaultPdpDeclaration = {
+  purpose: 'Pengujian penerimaan respons sintetis R4.1b termasuk NIK dan tanda tangan.',
+  legal_basis: 'PUBLIC_SERVICE_TASK',
+  retention_days: 90,
+  controller_unit_label: 'Unit Intake Sintetis',
+  privacy_contact: 'ppid@depok.go.id',
+};
 const root = '/api/forms/entities/' + entity + '/drafts';
 const route = (id = '', suffix = '') => root + (id ? '/' + id : '') + suffix + '?unit=' + unit1;
 const publicURL = (id) => '/api/respond/forms/' + id;
@@ -32,7 +39,8 @@ async function action(id, name, patch = {}) {
   return result;
 }
 async function make(fields = [nik, rating, date], settings = {}, metadata) {
-  const result = await api(route(), owner.cookie, 'POST', { title: 'R4.1b Sintetis', fields, ...(metadata && { metadata }) });
+  const effectiveMetadata = { ...(metadata || {}), pdp_declaration: (metadata && metadata.pdp_declaration) || defaultPdpDeclaration };
+  const result = await api(route(), owner.cookie, 'POST', { title: 'R4.1b Sintetis', fields, metadata: effectiveMetadata });
   assertStatus(result, 201, 'buat fixture');
   const id = result.data.id;
   if (Object.keys(settings).length) await action(id, 'configure', { settings: {
@@ -53,7 +61,14 @@ async function load(id) {
   assertStatus(result, 200, 'snapshot publik'); return result.data;
 }
 function body(snapshot, answers = validAnswers) {
-  return { request_id: randomUUID(), ticket: snapshot.ticket, version: snapshot.version, version_hash: snapshot.version_hash, answers };
+  return {
+    request_id: randomUUID(),
+    ticket: snapshot.ticket,
+    version: snapshot.version,
+    version_hash: snapshot.version_hash,
+    ...(snapshot.pdp_notice ? { pdp_consent_accepted: true, pdp_notice_hash: snapshot.pdp_notice.notice_hash || '' } : {}),
+    answers,
+  };
 }
 // Hanya harness sintetis memegang kunci lokal. Tidak ada opsi waktu/forge di API.
 function ticketChange(raw, mutate) {
@@ -139,12 +154,28 @@ async function browserCheck(id) {
 async function main() {
   try {
     compose(['run', '--rm', '-T', '--no-deps', 'iam-admin'], JSON.stringify({
-      accounts: [{ email: owner.email, password: owner.password, totpSecret: base32(owner.secret) }],
+      accounts: [owner, admin].map((a) => ({ email: a.email, password: a.password, totpSecret: base32(a.secret) })),
       entities: [{ id: entity, name: 'R4.1b Intake Sintetis', category: 'GOVERNMENT' }],
       units: [{ id: unit1, entityId: entity, name: 'Unit Intake' }, { id: unit2, entityId: entity, name: 'Unit Asing' }],
-      assignments: [{ email: owner.email, entityId: entity, role: 'ROLE_FORM_CREATOR' }],
+      assignments: [
+        { email: owner.email, entityId: entity, role: 'ROLE_FORM_CREATOR' },
+        { email: admin.email, entityId: entity, role: 'ROLE_SUPER_ADMIN' },
+      ],
     }));
     const login = await loginFixture(owner); assertStatus(login, 200, 'login fixture'); owner.cookie = login.headers.get('set-cookie').split(';')[0];
+    owner.id = query("SELECT id FROM iam.accounts WHERE email='" + owner.email + "'");
+    const adminLogin = await loginFixture(admin); assertStatus(adminLogin, 200, 'login admin fixture'); admin.cookie = adminLogin.headers.get('set-cookie').split(';')[0];
+    // Beri izin pengumpulan PDP (nik16 & signature = PII_SPECIFIC) pada unit1 sesuai guardrail P1.
+    assertStatus(await api('/api/iam/entities/' + entity + '/rbac/roles', admin.cookie, 'POST', {
+      code: 'ROLE_R41B_PDP',
+      name: 'Operator Intake PDP R4.1b',
+      description: 'Boleh menerbitkan formulir sintetis ber-PDP pada uji R4.1b',
+      scope_type: 'UNIT',
+      permissions: ['form:create', 'pdp:collect:general', 'pdp:collect:specific'],
+    }), 201, 'buat peran PDP R4.1b');
+    assertStatus(await api('/api/iam/entities/' + entity + '/rbac/assignments', admin.cookie, 'POST', {
+      account_id: owner.id, role: 'ROLE_R41B_PDP', unit_id: unit1,
+    }), 201, 'tetapkan peran PDP R4.1b');
     const id = await make(); const snapshot = await load(id);
     const wire = JSON.stringify(snapshot);
     assert(!wire.includes('entity_id') && !wire.includes('created_by') && !wire.includes('grading_json') && !wire.includes('source_revision'), 'proyeksi publik tidak berisi metadata internal');
@@ -241,7 +272,7 @@ async function main() {
     assert.equal(query("SELECT has_table_privilege('submission_runtime','submission.responses_default','SELECT')"), 'f');
     console.log('PASS R4.1b aktual lokal.');
   } finally {
-    query("BEGIN; DELETE FROM submission.form_gates WHERE entity_id='" + entity + "'; DELETE FROM form_schema.drafts WHERE entity_id='" + entity + "'; DELETE FROM iam.accounts WHERE email='" + owner.email + "'; DELETE FROM iam.units WHERE entity_id='" + entity + "'; DELETE FROM iam.entities WHERE id='" + entity + "'; COMMIT;");
+    query("BEGIN; DELETE FROM submission.pdp_blind_indexes WHERE entity_id='" + entity + "'; DELETE FROM submission.form_keys WHERE entity_id='" + entity + "'; DELETE FROM submission.activation_ledger WHERE entity_id='" + entity + "'; DELETE FROM submission.form_gates WHERE entity_id='" + entity + "'; DELETE FROM form_schema.drafts WHERE entity_id='" + entity + "'; DELETE FROM iam.assignments WHERE entity_id='" + entity + "'; DELETE FROM iam.role_definitions WHERE entity_id='" + entity + "'; DELETE FROM iam.rbac_audit_logs WHERE entity_id='" + entity + "'; DELETE FROM iam.accounts WHERE email IN ('" + owner.email + "','" + admin.email + "'); DELETE FROM iam.units WHERE entity_id='" + entity + "'; DELETE FROM iam.entities WHERE id='" + entity + "'; COMMIT;");
   }
 }
 main().catch((error) => { console.error(error.message); process.exitCode = 1; });
