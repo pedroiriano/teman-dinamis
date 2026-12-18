@@ -1,0 +1,954 @@
+/* ===== Fase R5 (Aditif): Pengaturan Ujian, Bank Soal, Nilai Per Soal, & Timer Ujian ===== */
+.quiz-exam-settings {
+  margin-top: 0.75rem;
+  border: 1px solid #dcd3ee;
+  border-radius: 0.8rem;
+  padding: 0.95rem 1.1rem;
+  background: #faf8fd;
+}
+.quiz-bank-box {
+  margin-top: 0.9rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid #dfd7ee;
+  border-radius: 0.8rem;
+  background: #fff;
+}
+.quiz-bank-list {
+  list-style: none;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+.quiz-bank-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #ebe4f6;
+  border-radius: 0.65rem;
+  background: #fcfbfe;
+}
+.quiz-bank-item small {
+  display: block;
+  color: #5f5774;
+  font-size: 0.78rem;
+}
+
+.r5-question-grading {
+  display: grid;
+  gap: 1rem;
+}
+.r5-qg-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.r5-qg-header label {
+  flex: 1 1 18rem;
+  display: grid;
+  gap: 0.3rem;
+}
+.r5-qg-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  color: #544b6d;
+}
+.r5-qg-meta span {
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: #f2ecfa;
+  border: 1px solid #dfd5f1;
+}
+.r5-qg-list {
+  display: grid;
+  gap: 0.75rem;
+}
+.r5-qg-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(16rem, 1fr);
+  gap: 0.85rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid #e2daf0;
+  border-radius: 0.8rem;
+  background: #fff;
+}
+.r5-qg-row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+.r5-qg-answer-text {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: #2c2640;
+  font-size: 0.9rem;
+}
+.r5-qg-inputs {
+  display: grid;
+  gap: 0.5rem;
+}
+.r5-status-chip {
+  padding: 0.14rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.r5-status-chip.is-pending { background: #fff0dc; color: #8c4b0e; }
+.r5-status-chip.is-graded { background: #e1f4ea; color: #19613f; }
+
+.r5-exam-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding: 0.7rem 1rem;
+  border-radius: 0.75rem;
+  background: #f3effb;
+  border: 1px solid #d9cdf0;
+  color: #36275b;
+  font-size: 0.88rem;
+}
+.r5-exam-bar.is-urgent {
+  background: #fff3e3;
+  border-color: #ebc28c;
+  color: #824409;
+}
+.r5-exam-bar.is-expired {
+  background: #fdecef;
+  border-color: #eab7c2;
+  color: #8f2239;
+}
+.r5-exam-timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.r5-pass-badge {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0.6rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 750;
+}
+.r5-pass-badge.is-pass { background: #dff4e9; color: #165c3a; border: 1px solid #b5dfc8; }
+.r5-pass-badge.is-fail { background: #fde8ec; color: #94233c; border: 1px solid #efb8c4; }
+
+@media (max-width: 48rem) {
+  .r5-qg-row { grid-template-columns: 1fr; }
+}
+
+/* === Fase R6 (R6.1–R6.2): Analitik Kuis, Analisis Butir, Snapshot Ekspor & Mode Cetak === */
+.r6-home-analytics { display: grid; gap: 0.4rem; }
+.r6-home-trend { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.r6-trend-pill {
+  font-size: 0.74rem; padding: 0.14rem 0.5rem; border-radius: 999px;
+  background: #f3effb; border: 1px solid #dfd6f2; color: #3a2b61;
+  font-variant-numeric: tabular-nums;
+}
+.r6-analytics-panel { display: grid; gap: 1rem; }
+.r6-analytics-head {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 0.75rem; padding: 0.85rem 1rem; border-radius: 0.85rem;
+  background: #faf8fe; border: 1px solid #e4dcf3;
+}
+.r6-analytics-head h3 { margin: 0; font-size: 1.05rem; color: #241e38; }
+.r6-analytics-head p { margin: 0.2rem 0 0; font-size: 0.84rem; }
+.r6-analytics-section {
+  display: grid; gap: 0.65rem; padding: 0.95rem 1rem; border-radius: 0.85rem;
+  background: #ffffff; border: 1px solid #e6e0f2;
+}
+.r6-analytics-section h4 { margin: 0; font-size: 0.96rem; color: #312554; }
+.r6-export-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+.r6-export-bar select { min-height: 2.25rem; font-size: 0.84rem; max-width: 17rem; }
+.r6-export-jobs {
+  padding: 0.65rem 0.85rem; border-radius: 0.75rem;
+  background: #f6f2fc; border: 1px solid #e0d6f2; font-size: 0.83rem;
+}
+.r6-export-jobs ul { list-style: none; padding: 0; margin: 0.4rem 0 0; display: grid; gap: 0.35rem; }
+.r6-export-jobs li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
+
+/* Mode Cetak bersih (B17, B35, B47): sembunyikan navigasi, toolbar, & kontrol privat saat dicetak */
+@media print {
+  .top-nav, .workspace-nav, .scope-bar, .editor-navbar, .builder-tool-rail,
+  .site-footer, .responses-controls, .draft-actions, .no-print, .td-toast-stack {
+    display: none !important;
+  }
+  body, .app-shell, .respondent-page {
+    background: #ffffff !important; color: #111111 !important;
+    box-shadow: none !important; margin: 0 !important; padding: 0 !important;
+  }
+  .r6-analytics-section, .question-card, .respondent-card {
+    break-inside: avoid; border-color: #cccccc !important; box-shadow: none !important;
+  }
+}
+
+/* === Kunci Jawaban & Poin Langsung pada Kartu Soal Kuis (gaya Google Forms, privat) === */
+.inline-quiz-key-wrap {
+  margin-top: 0.55rem;
+  padding-top: 0.55rem;
+  border-top: 1px dashed #e2d9f2;
+  display: grid;
+  gap: 0.6rem;
+}
+.inline-quiz-trigger {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.05rem;
+  padding: 0.28rem 0.72rem;
+  border-radius: 999px;
+  font-size: 0.81rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+.inline-quiz-trigger.is-configured {
+  background: #e6f6ed;
+  border: 1px solid #b5e0c7;
+  color: #175c37;
+}
+.inline-quiz-trigger.is-configured:hover {
+  background: #d9f1e4;
+}
+.inline-quiz-trigger.is-unconfigured {
+  background: #fdf3e4;
+  border: 1px solid #ebd0a3;
+  color: #7d4a11;
+}
+.inline-quiz-trigger.is-unconfigured:hover {
+  background: #fbe9cf;
+}
+.inline-quiz-drawer {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  border-radius: 0.85rem;
+  background: #faf7fe;
+  border: 1px solid #d9cdf0;
+  box-shadow: 0 4px 14px #2d24470f;
+}
+.inline-quiz-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  color: #352366;
+  font-size: 0.9rem;
+}
+.inline-quiz-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(7rem, 0.7fr);
+  gap: 0.65rem;
+}
+.inline-quiz-wait {
+  margin: 0;
+  padding: 0.45rem 0.65rem;
+  border-radius: 0.55rem;
+  background: #fef6e5;
+  border: 1px solid #eed2a3;
+  color: #7a4910;
+  font-size: 0.82rem;
+}
+.quiz-key-fieldset {
+  margin: 0;
+  padding: 0.65rem 0.8rem;
+  border-radius: 0.7rem;
+  border: 1px solid #e1d8f1;
+  background: #ffffff;
+}
+.quiz-key-fieldset legend {
+  font-size: 0.82rem;
+  font-weight: 650;
+  color: #3a2d5c;
+  padding-inline: 0.3rem;
+}
+.quiz-key-choices {
+  display: grid;
+  gap: 0.35rem;
+}
+.quiz-key-option {
+  padding: 0.35rem 0.55rem;
+  border-radius: 0.52rem;
+  border: 1px solid transparent;
+  transition: background-color 130ms ease, border-color 130ms ease;
+}
+.quiz-key-option:hover {
+  background: #f5f1fc;
+}
+.quiz-key-option.is-answer {
+  background: #e7f6ee;
+  border-color: #b4dfc6;
+  color: #165934;
+  font-weight: 650;
+}
+.inline-quiz-feedback {
+  font-size: 0.84rem;
+}
+.inline-quiz-feedback-grid {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.45rem;
+}
+.inline-quiz-drawer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  padding-top: 0.25rem;
+}
+
+/* Nomor soal kuis pada halaman responden & pratinjau (khusus mode QUIZ) */
+.quiz-q-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.quiz-q-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.65rem;
+  height: 1.65rem;
+  padding: 0 0.4rem;
+  border-radius: 0.5rem;
+  background: #efe9fa;
+  border: 1px solid #d5c6f0;
+  color: #462c82;
+  font-size: 0.82rem;
+  font-weight: 750;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  flex: 0 0 auto;
+}
+
+/* === Fase R7 (R7.1–R7.3): Sertifikat QR, Katalog Konektor, & Status Sinkronisasi Offline === */
+.r7-verify-page { display: grid; place-items: center; padding: 2rem 1rem; }
+.r7-verify-card { width: min(40rem, 100%); display: grid; gap: 1rem; padding: 1.5rem !important; }
+.r7-verify-brand { display: flex; align-items: center; gap: 0.6rem; color: #3d2775; }
+.r7-verify-brand h1 { margin: 0; font-size: 1.35rem; }
+.r7-verify-status {
+  padding: 0.85rem 1rem; border-radius: 0.8rem; border: 1px solid transparent;
+}
+.r7-verify-status p { margin: 0.25rem 0 0; font-size: 0.88rem; }
+.r7-verify-status.is-valid { background: #e5f6ec; border-color: #b5dfc7; color: #165934; }
+.r7-verify-status.is-revoked, .r7-verify-status.is-invalid { background: #fdece8; border-color: #eab3a7; color: #7f2418; }
+.r7-cert-box {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;
+  margin-top: 0.85rem; padding: 1rem; border-radius: 0.85rem;
+  background: #f8f5fe; border: 1px solid #d9cdf0;
+}
+.r7-cert-box h3 { margin: 0 0 0.25rem; font-size: 1rem; color: #362268; }
+.r7-cert-qr { border-radius: 0.6rem; border: 1px solid #ded5f2; background: #fff; padding: 0.25rem; }
+.r7-cert-owner-box {
+  margin-top: 1rem; padding: 0.85rem 1rem; border-radius: 0.8rem;
+  background: #faf7fe; border: 1px solid #e1d8f1;
+}
+.r7-cert-owner-box h3 { margin: 0 0 0.3rem; font-size: 0.95rem; color: #362268; }
+.r7-connector-grant-form { display: grid; gap: 0.55rem; padding-top: 0.5rem; border-top: 1px solid #e7e0f3; }
+.r7-grants-list { list-style: none; padding: 0; margin: 0.4rem 0 0; display: grid; gap: 0.4rem; font-size: 0.84rem; }
+.r7-grants-list li {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem;
+  padding: 0.45rem 0.65rem; border-radius: 0.55rem; background: #f8f6fc; border: 1px solid #e4dcf2;
+}
+
+/* === Komponen Kanonis Select2 (Seluruh Combo Box — Bright Botanical Pastel) === */
+.s2-popover {
+  z-index: 1200;
+}
+.s2-select {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+.s2-validation-proxy {
+  position: absolute !important;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  border: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+.s2-control-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0.32rem;
+  width: 100%;
+  min-width: 0;
+}
+.s2-select-trigger {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  min-height: 2.55rem !important;
+  padding: 0.42rem 0.72rem 0.42rem 0.8rem !important;
+  border-radius: 0.72rem !important;
+  border: 1.5px solid #d5cbe6 !important;
+  background: #ffffff !important;
+  color: #262238 !important;
+  justify-content: space-between !important;
+  font-weight: 500 !important;
+  line-height: 1.35;
+}
+.s2-select-trigger .s2-trigger-label {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.s2-select-trigger.is-placeholder .s2-trigger-label {
+  color: #6b6380;
+  font-weight: 450;
+}
+.s2-select.is-sm .s2-select-trigger {
+  min-height: 2.15rem !important;
+  padding: 0.25rem 0.55rem 0.25rem 0.65rem !important;
+  font-size: 0.82rem !important;
+  border-radius: 0.58rem !important;
+}
+.s2-select.is-open .s2-select-trigger,
+.s2-select-trigger:focus-visible {
+  border-color: #6a4fb3 !important;
+  box-shadow: 0 0 0 3px #6a4fb326 !important;
+  outline: none;
+}
+.s2-select-trigger:hover:not(:disabled) {
+  border-color: #9e86cc !important;
+  background: #fcfbfe !important;
+}
+.s2-clear-btn {
+  flex: 0 0 auto;
+  width: 2.35rem;
+  min-height: 2.55rem !important;
+  padding: 0 !important;
+  border-radius: 0.68rem !important;
+  border: 1.5px solid #d5cbe6 !important;
+  background: #faf8fd !important;
+  color: #5b5178 !important;
+  display: inline-grid !important;
+  place-items: center;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+.s2-clear-btn:hover {
+  background: #f1e9fb !important;
+  border-color: #a993d4 !important;
+  color: #3a2668 !important;
+}
+.s2-select.is-sm .s2-clear-btn {
+  width: 2rem;
+  min-height: 2.15rem !important;
+}
+.s2-select-popover {
+  font-family: inherit;
+}
+.s2-select-list {
+  gap: 0.22rem;
+}
+.s2-select-option {
+  min-height: 2.35rem !important;
+  padding: 0.44rem 0.65rem !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  font-weight: 450 !important;
+  font-size: 0.86rem !important;
+}
+.s2-select-option.is-selected {
+  font-weight: 600 !important;
+}
+.s2-select-option.is-disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+.s2-opt-label {
+  color: #231d36;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.s2-opt-badge {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.3;
+  background: #eee7fa;
+  color: #4d3782;
+  border: 1px solid #d7c9f0;
+  white-space: nowrap;
+}
+.s2-opt-badge.is-trigger {
+  font-size: 0.69rem;
+  padding: 0.08rem 0.42rem;
+}
+.s2-highlight {
+  background: #f7e49e;
+  color: #231d36;
+  padding: 0 0.12rem;
+  border-radius: 0.22rem;
+  font-weight: 650;
+}
+.s2-truncated-note {
+  margin: 0.35rem 0.45rem 0.2rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: 0.55rem;
+  background: #f7f4fc;
+  color: #5b5274;
+  font-size: 0.76rem;
+  text-align: center;
+}
+/* Penyelarasan khusus pada Scope Bar (Entitas & Unit) agar tetap rapi di desktop & 320px */
+.scope-control .s2-select-trigger {
+  border-radius: 999px !important;
+  padding-inline: 0.95rem 0.85rem !important;
+}
+.scope-control .s2-clear-btn {
+  border-radius: 999px !important;
+}
+/* Penyelarasan ukuran ringkas di kontrol pagination DataTable */
+.dt-size-control .s2-select {
+  width: auto;
+  min-width: 5.8rem;
+}
+@media (max-width: 480px) {
+  .scope-control .s2-select-trigger {
+    padding-inline: 0.72rem 0.65rem !important;
+  }
+  .scope-control .s2-opt-badge.is-trigger {
+    max-width: 7.5rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .s2-tabs {
+    padding: 0.45rem 0.55rem;
+    gap: 0.28rem;
+  }
+  .s2-tab {
+    font-size: 0.72rem !important;
+    padding: 0.25rem 0.58rem !important;
+  }
+}
+
+/* === Pemolesan UI/UX & Alur Bisnis (Pre-publish checklist, Settings status pill, RBAC stepper, Grading launcher, Header 320px) === */
+.settings-tab-pill {
+  margin-left: 0.25rem;
+  padding: 0.08rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.69rem;
+  font-weight: 700;
+  background: #e6f5ec;
+  color: #17613c;
+}
+.settings-tab-pill.is-warn {
+  background: #fff1dc;
+  color: #8c4808;
+}
+.settings-subtabs button[aria-selected="true"] .settings-tab-pill {
+  background: #ffffff2e;
+  color: #fff;
+}
+.settings-subtabs button[aria-selected="true"] .settings-tab-pill.is-warn {
+  background: #ffe0a8;
+  color: #5d2d00;
+}
+.prepublish-checklist {
+  list-style: none;
+  margin: 0 0 0.85rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.75rem;
+  background: #faf7fe;
+  border: 1px solid #e2d8f3;
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+}
+.prepublish-checklist li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+.prepublish-checklist li > span:first-child {
+  font-weight: 700;
+  flex: 0 0 auto;
+  width: 1.1rem;
+  text-align: center;
+}
+.prepublish-checklist li.is-ok > span:first-child { color: #196b42; }
+.prepublish-checklist li.is-warn > span:first-child { color: #a14b06; }
+.prepublish-checklist li.is-warn { color: #5f3108; }
+
+.rbac-onboarding-steps {
+  margin-bottom: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: 0.85rem;
+  background: #f8f5fe;
+  border: 1px solid #dcd0f2;
+  display: grid;
+  gap: 0.55rem;
+}
+.rbac-stepper {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.rbac-stepper li button {
+  padding: 0.35rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid #d6c8ef;
+  background: #fff;
+  color: #3d3357;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.rbac-stepper li.is-done button {
+  background: #e5f5ec;
+  border-color: #b4dfc6;
+  color: #165e39;
+}
+.rbac-stepper li.is-current button {
+  background: #4e3b7a;
+  border-color: #4e3b7a;
+  color: #fff;
+}
+
+.grading-launcher {
+  display: grid;
+  gap: 0.85rem;
+}
+.grading-search-bar {
+  max-width: 24rem;
+}
+.grading-search-bar input {
+  width: 100%;
+  box-sizing: border-box;
+}
+.grading-launcher-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+.grading-launcher-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  border-radius: 0.85rem;
+  background: #fff;
+  border: 1px solid #dfd6ee;
+}
+.grading-launcher-list li > div {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+}
+.grading-launcher-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+.grading-launcher-list li small {
+  color: #625a78;
+}
+.grading-status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.14rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: #efeaf8;
+  color: #4a3a70;
+  border: 1px solid #ddd4ee;
+}
+.grading-status-pill.is-published {
+  background: #e5f5ec;
+  color: #165e39;
+  border-color: #b8e2ca;
+}
+.grading-status-pill.is-closed {
+  background: #fef2e4;
+  color: #8c4b0e;
+  border-color: #f3d2ad;
+}
+.grading-status-pill.is-archived {
+  background: #f1eff5;
+  color: #544e66;
+  border-color: #dcd6e7;
+}
+.grading-workspace-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid #e6dff2;
+}
+.grading-workspace-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+.grading-workspace-title h1 {
+  margin: 0;
+}
+.grading-quiz-subtitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0.2rem 0 0;
+  font-size: 0.92rem;
+  color: #5a5270;
+}
+.grading-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+.grading-workspace-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Cegah overflow 4px pada header saat viewport mobile 320px */
+@media (max-width: 380px) {
+  .site-header {
+    padding-inline: 0.5rem !important;
+    gap: 0.35rem !important;
+  }
+  .site-brand img {
+    width: 112px !important;
+    height: auto !important;
+  }
+  .topbar-end {
+    gap: 0.3rem !important;
+    min-width: 0;
+  }
+  .navbar-search {
+    padding-inline: 0.55rem !important;
+    min-height: 2.35rem !important;
+  }
+  .navbar-search kbd {
+    display: none !important;
+  }
+  .account-menu summary {
+    padding-inline: 0.45rem !important;
+    min-height: 2.35rem !important;
+  }
+  .account-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+
+/* ===== ErrorBoundary & RouteFallback (Paket 1) ===== */
+.route-fallback {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 1.5rem auto;
+  padding: 0.75rem 1.1rem;
+  border-radius: 0.85rem;
+  background: #f6f2fc;
+  border: 1px solid #e2d8f0;
+  color: #3c3259;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.route-fallback-spinner {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  border: 2px solid #d5c7eb;
+  border-top-color: #5b3b8c;
+  animation: td-spin 0.8s linear infinite;
+}
+@keyframes td-spin {
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .route-fallback-spinner { animation: none; }
+}
+.error-boundary-card {
+  display: grid;
+  gap: 0.9rem;
+  max-width: 42rem;
+  margin: 1.5rem auto;
+  padding: 1.25rem 1.35rem;
+  border-radius: 1rem;
+  background: #fff;
+  border: 1px solid #e7c9cc;
+  box-shadow: 0 8px 24px rgba(70, 35, 50, 0.08);
+}
+.error-boundary-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+}
+.error-boundary-head h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.1rem;
+  color: #4f1d24;
+}
+.error-boundary-head p {
+  margin: 0;
+}
+.error-boundary-icon {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 0.7rem;
+  background: #fcebec;
+  color: #9b2c3b;
+}
+.error-boundary-detail {
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.65rem;
+  background: #faf7fc;
+  border: 1px solid #e6def2;
+  font-size: 0.84rem;
+}
+.error-boundary-detail summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #4a3f68;
+}
+.error-boundary-detail p {
+  margin: 0.45rem 0 0;
+  overflow-wrap: anywhere;
+}
+.error-boundary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+
+/* ===== Select2 Multi-Select Tags & QuestionBankPage (Paket 2) ===== */
+.s2-multi-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.4rem;
+}
+.s2-multi-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 1.85rem !important;
+  padding: 0.18rem 0.55rem !important;
+  border-radius: 999px !important;
+  border: 1px solid #d5c7eb !important;
+  background: #f3ecfc !important;
+  color: #36255c !important;
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+}
+.s2-multi-tag:hover {
+  background: #e8dbfa !important;
+  border-color: #b7a2df !important;
+}
+.qbank-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 0.7rem;
+}
+.qbank-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+.qbank-preview {
+  display: grid;
+  gap: 0.9rem;
+}
+.qbank-preview-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+.qbank-options-box {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid #dfd6ee;
+  background: #faf8fd;
+}
+.qbank-option-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.qbank-option-row input[type="radio"] {
+  width: auto;
+  min-height: auto;
+}
+.qbank-option-row input:not([type="radio"]) {
+  flex: 1 1 auto;
+}
+
+
+/* ===== Impor Massal CSV RBAC (Paket 4) ===== */
+.rbac-bulk-import {
+  display: grid;
+  gap: 0.9rem;
+}
+.rbac-import-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  font-size: 0.88rem;
+}
+.rbac-import-report {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: 0.8rem;
+  background: #f6f2fc;
+  border: 1px solid #dfd6ee;
+}

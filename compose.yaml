@@ -1,0 +1,372 @@
+name: teman-dinamis
+
+x-postgres-runtime: &postgres-runtime
+  image: teman-dinamis-postgres:18.7-alpine
+  pull_policy: never
+
+services:
+  gateway:
+    build:
+      context: .
+      dockerfile: infra/nginx/Dockerfile
+    ports:
+      - "127.0.0.1:${TEMAN_DINAMIS_PORT:-18080}:8080"
+    restart: unless-stopped
+    depends_on:
+      iam:
+        condition: service_healthy
+      form-schema-service:
+        condition: service_healthy
+      submission-engine-service:
+        condition: service_healthy
+      analytics-aggregation-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/api/iam/health/ready"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  iam:
+    build: ./services/iam-rbac-service
+    image: teman-dinamis-iam:local
+    restart: unless-stopped
+    environment:
+      IAM_DB_PASSWORD_FILE: /run/secrets/iam_db_password
+      IAM_MFA_KEY_FILE: /run/secrets/iam_mfa_key
+      IAM_PROFILE_KEY_FILE: /run/secrets/iam_profile_key
+      IAM_PUBLIC_ORIGIN: http://127.0.0.1:${TEMAN_DINAMIS_PORT:-18080}
+      IAM_FORM_KEY_FILE: /run/secrets/form_iam_key
+    secrets:
+      - iam_db_password
+      - iam_mfa_key
+      - iam_profile_key
+      - form_iam_key
+    depends_on:
+      iam-migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "/iam", "-probe"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  iam-admin:
+    profiles: ["ops"]
+    image: teman-dinamis-iam:local
+    pull_policy: never
+    command: ["-provision"]
+    environment:
+      IAM_ADMIN_PASSWORD_FILE: /run/secrets/postgres_password
+      IAM_MFA_KEY_FILE: /run/secrets/iam_mfa_key
+    secrets:
+      - postgres_password
+      - iam_mfa_key
+    depends_on:
+      iam-migrate:
+        condition: service_completed_successfully
+
+  iam-migrate:
+    <<: *postgres-runtime
+    entrypoint: ["/bin/sh", "/migrations/migrate.sh"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./services/iam-rbac-service/migrations:/migrations:ro
+    secrets:
+      - postgres_password
+      - iam_db_password
+
+  postgres:
+    <<: *postgres-runtime
+    build: ./infra/postgres
+    environment:
+      POSTGRES_DB: teman_dinamis
+      POSTGRES_USER: teman_admin
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+      # Gunakan ICU en-US deterministik untuk klaster Alpine; pencarian/urutan aplikasi memakai pg_c_utf8 + NFC.
+      POSTGRES_INITDB_ARGS: "--locale-provider=icu --icu-locale=en-US --locale=C.UTF-8"
+    secrets:
+      - postgres_password
+    volumes:
+      # Volume baru untuk klaster PostgreSQL 18.7 Alpine (volume Debian lama teman-dinamis_postgres_data dipertahankan untuk rollback).
+      - postgres_data_alpine:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "teman_admin", "-d", "teman_dinamis"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  form-schema-service:
+    build:
+      context: .
+      dockerfile: services/form-schema-service/Dockerfile
+    image: teman-dinamis-form-schema:local
+    restart: unless-stopped
+    environment:
+      FORM_DB_PASSWORD_FILE: /run/secrets/form_db_password
+      FORM_IAM_KEY_FILE: /run/secrets/form_iam_key
+      FORM_PUBLIC_ORIGIN: http://127.0.0.1:${TEMAN_DINAMIS_PORT:-18080}
+      FORM_OPTION_SOURCES: ${FORM_OPTION_SOURCES:-}
+      ACTIVATION_TLS_DIR: /run/secrets
+      CLAMAV_ADDRESS: clamav:3310
+    networks: [default, scanner]
+    secrets:
+      - form_db_password
+      - form_iam_key
+      - source: activation_ca
+        target: ca.crt
+      - source: activation_form_cert
+        target: form-schema-service.crt
+      - source: activation_form_key
+        target: form-schema-service.key
+    depends_on:
+      form-migrate:
+        condition: service_completed_successfully
+      iam:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "/form-schema", "-probe"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  form-migrate:
+    <<: *postgres-runtime
+    entrypoint: ["/bin/sh", "/migrations/migrate.sh"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./services/form-schema-service/migrations:/migrations:ro
+    secrets:
+      - postgres_password
+      - form_db_password
+
+  form-dispatch:
+    profiles: ["ops"]
+    image: teman-dinamis-form-schema:local
+    pull_policy: never
+    command: ["-dispatch-once"]
+    environment:
+      FORM_DB_PASSWORD_FILE: /run/secrets/form_db_password
+      FORM_ACTIVATION_KEY_FILE: /run/secrets/form_activation_key
+      FORM_TEST_CONSUMER_URL: ${FORM_TEST_CONSUMER_URL:-}
+    secrets:
+      - form_db_password
+      - form_activation_key
+
+  form-publisher:
+    image: teman-dinamis-form-schema:local
+    pull_policy: never
+    command: ["-publish"]
+    restart: unless-stopped
+    environment:
+      FORM_DB_PASSWORD_FILE: /run/secrets/form_db_password
+      FORM_ACTIVATION_KEY_FILE: /run/secrets/form_activation_key
+      ACTIVATION_TLS_DIR: /run/secrets
+    secrets:
+      - form_db_password
+      - form_activation_key
+      - source: activation_ca
+        target: ca.crt
+      - source: activation_form_cert
+        target: form-schema-service.crt
+      - source: activation_form_key
+        target: form-schema-service.key
+    depends_on:
+      form-schema-service:
+        condition: service_healthy
+      submission-engine-service:
+        condition: service_healthy
+
+  submission-engine-service:
+    build:
+      context: .
+      dockerfile: services/submission-engine-service/Dockerfile
+    image: teman-dinamis-submission-engine:local
+    restart: unless-stopped
+    environment:
+      SUBMISSION_DB_PASSWORD_FILE: /run/secrets/submission_db_password
+      FORM_ACTIVATION_KEY_FILE: /run/secrets/form_activation_key
+      SUBMISSION_INTAKE_KEY_FILE: /run/secrets/submission_intake_key
+      SUBMISSION_PDP_KEK_FILE: /run/secrets/submission_pdp_kek
+      ANALYTICS_EVENT_ENDPOINT: http://analytics-aggregation-service:8085/internal/events
+      ANALYTICS_INTERNAL_KEY_FILE: /run/secrets/analytics_internal_key
+      SUBMISSION_PUBLIC_ORIGIN: http://127.0.0.1:${TEMAN_DINAMIS_PORT:-18080}
+      CLAMAV_ADDRESS: clamav:3310
+      ACTIVATION_TLS_DIR: /run/secrets
+    networks: [default, scanner]
+    secrets:
+      - submission_db_password
+      - submission_intake_key
+      - submission_pdp_kek
+      - analytics_internal_key
+      - form_activation_key
+      - source: activation_ca
+        target: ca.crt
+      - source: activation_submission_cert
+        target: submission-engine-service.crt
+      - source: activation_submission_key
+        target: submission-engine-service.key
+    depends_on:
+      submission-migrate:
+        condition: service_completed_successfully
+      clamav:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "/submission-engine", "-probe"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  clamav:
+    # Image turunan mempertahankan signature awal dari image rilis resmi.
+    image: teman-dinamis-clamav:1.5.5-alpine
+    build: ./infra/clamav
+    pull_policy: never
+    restart: unless-stopped
+    networks: [scanner]
+    volumes:
+      - clamav-signatures:/var/lib/clamav
+
+  submission-migrate:
+    <<: *postgres-runtime
+    entrypoint: ["/bin/sh", "/migrations/migrate.sh"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./services/submission-engine-service/migrations:/migrations:ro
+    secrets:
+      - postgres_password
+      - submission_db_password
+
+  notification-audit-service:
+    build:
+      context: .
+      dockerfile: services/notification-audit-service/Dockerfile
+    image: teman-dinamis-notification:local
+    restart: unless-stopped
+    environment:
+      NOTIFICATION_DB_PASSWORD_FILE: /run/secrets/notification_db_password
+      NOTIFICATION_WEBHOOK_TARGETS_FILE: /run/secrets/notification_webhook_targets
+      ACTIVATION_TLS_DIR: /run/secrets
+    secrets:
+      - notification_db_password
+      - notification_webhook_targets
+      - source: activation_ca
+        target: ca.crt
+      - source: activation_notification_cert
+        target: notification-audit-service.crt
+      - source: activation_notification_key
+        target: notification-audit-service.key
+    depends_on:
+      notification-migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "/notification", "-probe"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  notification-migrate:
+    <<: *postgres-runtime
+    entrypoint: ["/bin/sh", "/migrations/migrate.sh"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./services/notification-audit-service/migrations:/migrations:ro
+    secrets:
+      - postgres_password
+      - notification_db_password
+
+  analytics-aggregation-service:
+    build:
+      context: .
+      dockerfile: services/analytics-aggregation-service/Dockerfile
+    image: teman-dinamis-analytics:local
+    restart: unless-stopped
+    environment:
+      ANALYTICS_DB_PASSWORD_FILE: /run/secrets/analytics_db_password
+      FORM_IAM_KEY_FILE: /run/secrets/form_iam_key
+      ANALYTICS_INTERNAL_KEY_FILE: /run/secrets/analytics_internal_key
+    secrets:
+      - analytics_db_password
+      - form_iam_key
+      - analytics_internal_key
+    depends_on:
+      analytics-migrate:
+        condition: service_completed_successfully
+      iam:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "/analytics", "-probe"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  analytics-migrate:
+    <<: *postgres-runtime
+    entrypoint: ["/bin/sh", "/migrations/migrate.sh"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./services/analytics-aggregation-service/migrations:/migrations:ro
+    secrets:
+      - postgres_password
+      - analytics_db_password
+
+networks:
+  scanner:
+
+secrets:
+  postgres_password:
+    file: ./.local/secrets/postgres_password
+  iam_db_password:
+    file: ./.local/secrets/iam_db_password
+  iam_mfa_key:
+    file: ./.local/secrets/iam_mfa_key
+  iam_profile_key:
+    file: ./.local/secrets/iam_profile_key
+  form_db_password:
+    file: ./.local/secrets/form_db_password
+  form_iam_key:
+    file: ./.local/secrets/form_iam_key
+  form_activation_key:
+    file: ./.local/secrets/form_activation_key
+  submission_db_password:
+    file: ./.local/secrets/submission_db_password
+  submission_intake_key:
+    file: ./.local/secrets/submission_intake_key
+  submission_pdp_kek:
+    file: ./.local/secrets/submission_pdp_kek
+  activation_ca:
+    file: ./.local/secrets/activation/ca.crt
+  activation_form_cert:
+    file: ./.local/secrets/activation/form-schema-service.crt
+  activation_form_key:
+    file: ./.local/secrets/activation/form-schema-service.key
+  activation_submission_cert:
+    file: ./.local/secrets/activation/submission-engine-service.crt
+  activation_submission_key:
+    file: ./.local/secrets/activation/submission-engine-service.key
+  activation_notification_cert:
+    file: ./.local/secrets/activation/notification-audit-service.crt
+  activation_notification_key:
+    file: ./.local/secrets/activation/notification-audit-service.key
+  notification_db_password:
+    file: ./.local/secrets/notification_db_password
+  notification_webhook_targets:
+    file: ./.local/secrets/notification_webhook_targets.json
+  analytics_db_password:
+    file: ./.local/secrets/analytics_db_password
+  analytics_internal_key:
+    file: ./.local/secrets/analytics_internal_key
+
+volumes:
+  postgres_data_alpine:
+  clamav-signatures:

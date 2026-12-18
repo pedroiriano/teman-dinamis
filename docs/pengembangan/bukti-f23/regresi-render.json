@@ -1,0 +1,57 @@
+{
+  "browser": "157.0.4341.60",
+  "viewport": "390x844",
+  "cpu": "11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz",
+  "logicalCPU": 8,
+  "memoryGiB": 16,
+  "measurements": [
+    {
+      "questions": 10,
+      "visible": 9,
+      "operation": "click-to-next-animation-frame",
+      "samplesMs": [
+        17.2,
+        16.9,
+        16.7,
+        16.8,
+        17.5,
+        16.4,
+        16,
+        16.9,
+        17.6,
+        16.8
+      ],
+      "medianMs": 16.85,
+      "p95Ms": 17.6,
+      "maxMs": 17.6
+    },
+    {
+      "questions": 100,
+      "visible": 90,
+      "operation": "click-to-next-animation-frame",
+      "samplesMs": [
+        35.2,
+        21.9,
+        35.3,
+        17.6,
+        37,
+        49.2,
+        29.9,
+        32,
+        49.6,
+        33.7
+      ],
+      "medianMs": 34.45,
+      "p95Ms": 49.6,
+      "maxMs": 49.6
+    }
+  ],
+  "boundary": "Klik pembukaan pratinjau sampai requestAnimationFrame berikutnya dan getBoundingClientRect. Termasuk commit/layout, tidak termasuk HTTP, login atau paint GPU.",
+  "method": "Dua pemanasan, sepuluh sampel per ukuran, tanpa throttling. p95 nearest rank sama dengan maksimum untuk sepuluh sampel.",
+  "schema": "Sepuluh tipe masing-masing satu/sepuluh kali; 9/90 field terlihat, tiap pilihan dua opsi, matriks satu baris dua kolom, rating 1-5.",
+  "prior_failure": {
+    "maxMs": 55,
+    "questions": 100,
+    "resolution": "Callback stabil dan React.memo untuk kartu/panel yang tidak berubah; batas pengukuran tidak diubah."
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "candidate_id": "TD-VPS-DEV-20261214-01",
+  "environment": "VPS Dev",
+  "status": "LOCKED_FOR_STAGING",
+  "production": "NO-GO",
+  "application_data_reference": "VPS Dev; cocok dengan snapshot dan PostgreSQL lokal pada pemeriksaan Fase 1",
+  "snapshot_wib": "2026-12-14 08:53:47 +07:00",
+  "schema_versions": {
+    "iam": 7,
+    "form_schema": 20,
+    "submission": 21,
+    "notification": 1,
+    "analytics": 2
+  },
+  "artifacts": {
+    "images": ".local/vps-dev-images-20261214T014925Z/runtime-images.tar.gz",
+    "base_configuration": ".local/vps-dev-project.tar.gz",
+    "vps_overlay": ".local/compose.vps-TD-VPS-DEV-20261214-01.yaml"
+  },
+  "verification": {
+    "archives": {
+      "vps-dev-project.tar.gz": "5bd4c7a28991c24d082582e605f2f260f5149c23c60f5853875c740ba3c673d2",
+      "runtime-images.tar.gz": "cf90d6d833eb7eb4fbdb0d7f31ab5fe8f94f0ad88972c89b7922b707190ebf5b"
+    },
+    "configuration_sha256": {
+      "compose.yaml": "488eb30f43af693b4782b19878ee10c23385b18f503211a72fb321444bc9f706",
+      "compose.podman.yaml": "823635fd286b6be02b8dabccffb184ba89437bb4085d5c248ded8cd2b73b4831",
+      "compose.vps.yaml": "c6e36b6c75e85f31532956621ac1489b14efd421aae261d4641e4bed82117dd9",
+      "infra/nginx/default.conf": "8cb8b38c3d89fcbf2f1a5bd2ab765a24d10682b53022a4ce51c7a7f998304137",
+      "infra/nginx/podman-entrypoint.sh": "fbd3bf7023299493d78fc4e1a49e948f9aab7fee9f746f3f405ac28033a8929f"
+    },
+    "runtime": {
+      "podman": "5.7.0",
+      "compose": "5.8.1",
+      "gateway_binding": "127.0.0.1:18081"
+    },
+    "images": [
+      {
+        "service": "gateway",
+        "image_config_id": "sha256:ac76c147898527dd47a891e680e87373a57cbf97f8070fd2c04c8f69cd628b8c",
+        "podman_manifest_digest": "sha256:510e58d5273c8a78689b52826ca93582f6c5977527826abbfdbba104d881f249"
+      },
+      {
+        "service": "iam",
+        "image_config_id": "sha256:1f27877bca6deb0eff7361f0095724b6f8967eed27e34c061ab5ee83ad99caee",
+        "podman_manifest_digest": "sha256:bb3d0beb9aa7aab759a9535f1f9b494a582f7e62fe9ac339525948764b8cc2cb"
+      },
+      {
+        "service": "postgres",
+        "image_config_id": "sha256:c507266c940b11fd4ef3e7690f9774d523bd50a8ac08d5f103de8274c8d27bec",
+        "podman_manifest_digest": "sha256:ea6b9511e2ceebec73de2b09df0ba29ac9224b09fd68fef9ad7f1e7e635d34eb"
+      },
+      {
+        "service": "form-schema-service",
+        "image_config_id": "sha256:8ec14d18ca308d93450a26529279947160d419c3b511200ad971fedd1add4ff7",
+        "podman_manifest_digest": "sha256:f41a01c46c9f05c83a07e62ecca961f66711f3a969ff4120d82bc83df032299b"
+      },
+      {
+        "service": "form-publisher",
+        "image_config_id": "sha256:f35a9ec3b9b90261a0cf7f9b1bbe5d66254ce17d8ef1653f1fc0256a3f96c275",
+        "podman_manifest_digest": "sha256:5ba84869be41bf7aa237a2e22445ec7316d0db53307835b6773a62f8e1768bcb"
+      },
+      {
+        "service": "submission-engine-service",
+        "image_config_id": "sha256:0ffa73d6deb4bf06c0d67931cde158f1d091a68ed917e09aa5a855652d668455",
+        "podman_manifest_digest": "sha256:16bc81b9f438e58955e73c0e101f1ab692dfc486334cb9314e12ba7de608ed94"
+      },
+      {
+        "service": "clamav",
+        "image_config_id": "sha256:341c7bb2800ade385bd60a5edd15a8d5e1c3fcecc3770fcfdad2468e4accefc4",
+        "podman_manifest_digest": "sha256:f95195de35ae92fe3c549fb451a91008d2fa497821669479b9ad2c44a35c05c3"
+      },
+      {
+        "service": "notification-audit-service",
+        "image_config_id": "sha256:264c86ea564fa7c00000d67f58471cf20916c91d796e6a75fff1bcc0f036c8a3",
+        "podman_manifest_digest": "sha256:ffdedfa8ec9c4ba1ba1870235f6ca7be5892c7d21ba722facea6429172feeb3f"
+      },
+      {
+        "service": "analytics-aggregation-service",
+        "image_config_id": "sha256:513c17166b0f8df60aefdaefdb56db2d2741f0951952a52877a46f4d3dcdaae2",
+        "podman_manifest_digest": "sha256:04b7adcfacbcf1401d906b4c3dbaa1f2630a7a3f3b0e27398f8969aedb1a383b"
+      }
+    ],
+    "migration_jobs": {
+      "iam-migrate": 0,
+      "form-migrate": 0,
+      "submission-migrate": 0,
+      "notification-migrate": 0,
+      "analytics-migrate": 0
+    }
+  }
+}

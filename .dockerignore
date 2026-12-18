@@ -1,0 +1,8 @@
+.git
+.local
+.env
+kredensial-sa.txt
+**/node_modules
+**/dist
+**/*.docx
+docs

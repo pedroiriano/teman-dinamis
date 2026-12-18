@@ -1,0 +1,146 @@
+{
+  "candidate_id": "TD-VPS-STG-20261218-01",
+  "environment": "VPS Staging",
+  "status": "LOCKED_FOR_PHASE3_R8_GATES",
+  "production": "NO-GO",
+  "verified_at_wib": "2026-12-18 14:32:13 +07:00",
+  "base_image_digests": {
+    "golang:1.27.5-alpine": "sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1",
+    "node:26.15.0-alpine": "sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e",
+    "nginx:1.31.10-alpine-slim": "sha256:c293b28729906d97fa5302fce3bd79bd27a3ea9a5d9604e21c6ff0ebf14549fc",
+    "clamav/clamav:1.5.5": "sha256:46eb6eaa5c37f92e472b9347090a5bb09f6d2ed57a0fce36af0843ddea98eddd",
+    "postgres:18.7-alpine3.24": "sha256:ac1095d3d8f13389d89c7e136adc59e9052b550bb5be1cd5f32348e81502a35a"
+  },
+  "security_patches_20261218": {
+    "alpine_busybox_nginx_postgres": ">=1.37.0-r35",
+    "alpine_openssl_nginx": ">=3.5.10-r0",
+    "alpine_krb5_postgres": ">=1.22.4-r0",
+    "alpine_busybox_clamav": ">=1.38.0-r12",
+    "alpine_libxml2": ">=2.13.9-r3",
+    "go_golang_org_x_net": "v0.64.0"
+  },
+  "runtime": {
+    "podman": "5.7.0",
+    "compose": "5.8.1",
+    "postgresql": "18.7",
+    "nginx": "1.31.10",
+    "clamav": "1.5.5/28215",
+    "gateway_http_binding": "127.0.0.1:18082",
+    "gateway_https_binding": "127.0.0.1:18443"
+  },
+  "schema_migration_counts": {
+    "iam": 6,
+    "form_schema": 20,
+    "submission": 21,
+    "notification": 1,
+    "analytics": 2
+  },
+  "trivy_scanner": {
+    "version": "0.76.2",
+    "advisory_db_updated_utc": "2026-12-18T07:22:50Z",
+    "total_unique_images": 8,
+    "total_critical": 0,
+    "total_high": 0
+  },
+  "images": [
+    {
+      "service": "gateway",
+      "image_ref": "localhost/teman-dinamis-staging-gateway:td-stg-20261214-01",
+      "image_config_id": "sha256:bc73e2a64b6531266ed4a2e1d29fd948015b7e1ae465ae340e30076f358dc3b1",
+      "podman_manifest_digest": "sha256:3922ad29146d08aedf06cbda837ff96a63f8ac685adaf3212ea2dfb5f63ea4e6",
+      "trivy_critical": 0,
+      "trivy_high": 0
+    },
+    {
+      "service": "iam",
+      "image_ref": "localhost/teman-dinamis-staging-iam:td-stg-20261214-01",
+      "image_config_id": "sha256:ff5b54583a1436e804946a8a169e1851cfd37d9e1330ebc89256da34c94206f9",
+      "podman_manifest_digest": "sha256:fd5944b75ff05a30ffc3a942d74bcf7ac032db0268fad81bb73e179e503702c8",
+      "trivy_critical": 0,
+      "trivy_high": 0
+    },
+    {
+      "service": "postgres",
+      "image_ref": "localhost/teman-dinamis-staging-postgres:td-stg-20261214-01",
+      "image_config_id": "sha256:d62e187b91a7627f3314dbaa2b9f9a022dbd805afd83645a28302676b9ff98a1",
+      "podman_manifest_digest": "sha256:6be30b88fa1b5b60a6c6cf6bb447b03a0dcc8eed6d4174ce0dbf8f45fd125c98",
+      "trivy_critical": 0,
+      "trivy_high": 0
+    },
+    {
+      "service": "form-schema",
+      "image_ref": "localhost/teman-dinamis-staging-form-schema:td-stg-20261214-01",
+      "image_config_id": "sha256:fbbb45fb19b6a8a4f632ed758bdb5ebb4b5f60bdc55fb926e16b1de3d636170d",
+      "podman_manifest_digest": "sha256:8ba2b4686d6ca4722a883178dcd0cecfbc59eb8793c8485941618096df565bb6",
+      "trivy_critical": 0,
+      "trivy_high": 0,
+      "shared_by": ["form-schema-service", "form-publisher", "form-dispatch"]
+    },
+    {
+      "service": "submission",
+      "image_ref": "localhost/teman-dinamis-staging-submission:td-stg-20261214-01",
+      "image_config_id": "sha256:84a06e5ebf032dadc82e59d514644d99547ea7dc0315efacf2b41d3e78e67ffa",
+      "podman_manifest_digest": "sha256:eeeb7a10365902bc8138d894dc7e240a64716f583815ea9a286c83c7ea3866fc",
+      "trivy_critical": 0,
+      "trivy_high": 0
+    },
+    {
+      "service": "clamav",
+      "image_ref": "localhost/teman-dinamis-staging-clamav:td-stg-20261214-01",
+      "image_config_id": "sha256:97353672d63ecab94bae9d0c384448f42b3e055b0fb3f718d1a9fb7e5e38b654",
+      "podman_manifest_digest": "sha256:4a09529ea3a9c8a1ed527bf2563dc1b52ec7af8a042c48329b09221e4a56bf68",
+      "trivy_critical": 0,
+      "trivy_high": 0
+    },
+    {
+      "service": "notification",
+      "image_ref": "localhost/teman-dinamis-staging-notification:td-stg-20261214-01",
+      "image_config_id": "sha256:9abfb8744904bf65a4d12c34ed53edb961f82209c70949952afcfe55dabd820a",
+      "podman_manifest_digest": "sha256:2197852e000169e29df59ba97d824658c650c30b9d4431e5a3ebc6c5c1bc1e12",
+      "trivy_critical": 0,
+      "trivy_high": 0
+    },
+    {
+      "service": "analytics",
+      "image_ref": "localhost/teman-dinamis-staging-analytics:td-stg-20261214-01",
+      "image_config_id": "sha256:df92d1341e53347b876f427f32dccaaf5a965e7200670382a45438b1f08550e5",
+      "podman_manifest_digest": "sha256:98a91b1de83a500af6295fbbea40032c7c668109c56eccbfcbfa17412e6461d6",
+      "trivy_critical": 0,
+      "trivy_high": 0
+    }
+  ],
+  "configuration_sha256": {
+    "compose.yaml": "f302969abdf16615617c85a93ab77d8fa6c30e55d80f5ed09d27322e8b0b8f8d",
+    "compose.podman.yaml": "823635fd286b6be02b8dabccffb184ba89437bb4085d5c248ded8cd2b73b4831",
+    "compose.staging.yaml": "cbe7f2b8e33941f40900f83e571702ea53977b151a55907859f84ce38127d15b",
+    "infra/nginx/Dockerfile": "98fae5cb399e633298c3429db0e382af7f966b2af45110e1cc0fc011c77874d0",
+    "infra/nginx/default.conf": "9745d3f080a7c74707acada7e7f937d3362a0d21a4d7693770e8fac085524369",
+    "infra/postgres/Dockerfile": "5d641270327a6b542527d5000e925528710bb55828a975fbbc9a6314af41bfcf",
+    "infra/clamav/Dockerfile": "c56fa260e93f5a8d9970f351af432c5fb3a1a3105b5921c976df188d5931bfc4",
+    "scripts/prepare-staging-gateway.sh": "3702fad212c9aafc54c9bba81c2cdaaa1d28922964cefa21c00afe099f8e5534",
+    ".local/staging-nginx.conf": "803fac0d1d984917147ae71fb7dc38fac7877087efe3194781fc79c2f21aac35"
+  },
+  "staging_verification": {
+    "https_tls_and_single_x_request_id": "PASS",
+    "static_pwa_assets_permissions": "PASS",
+    "smoke_r6_attendance_clamav_pdp": "PASS",
+    "isolated_db_restore_drill_ms": 4025,
+    "smoke_r5_quiz_exam": "PASS",
+    "smoke_r8_access_seo_csp": "PASS",
+    "smoke_r8_load_baseline": {
+      "requests": 60,
+      "http_201": 60,
+      "unique_commits": 60,
+      "p95_ms": 18,
+      "p99_ms": 180,
+      "burst_201": 24,
+      "burst_429": 12
+    },
+    "staging_fixture_cleanup_remaining_rows": {
+      "entities": 0,
+      "drafts": 0,
+      "responses": 0,
+      "assets": 0
+    }
+  }
+}

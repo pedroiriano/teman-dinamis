@@ -1,0 +1,68 @@
+syntax = "proto3";
+package temandinamis.activation.v1;
+option go_package = "teman-dinamis/contracts/gen/activation/v1;activationv1";
+
+// R4.1a mempertahankan nomor field kontrak F2.3.
+// Penerima harus menyimpan state urutan dan snapshot lokal sebelum ACK APPLIED.
+service SubmissionActivation {
+  rpc ApplyCommand(ActivationCommand) returns (ActivationAck);
+}
+service FormActivationMaterial {
+  rpc ResolveCommand(ActivationCommand) returns (ActivationMaterial);
+}
+message ActivationMaterial {
+  int32 source_revision = 1;
+  bytes grading_json = 2; // kanal mTLS Submission, disimpan privat oleh consumer
+}
+message ActivationCommand {
+  string protocol = 1;       // td.activation.v1
+  string command_id = 2;
+  string form_id = 3;
+  string entity_id = 4;
+  string unit_id = 5;        // kosong berarti lingkup entitas
+  int64 sequence = 6;
+  int32 version = 7;         // 0 hanya untuk arsip tanpa versi
+  string version_hash = 8;
+  string status = 9;         // PUBLISHED, CLOSED, ARCHIVED
+  string correlation_id = 10;
+  bytes settings_json = 11;
+  bytes projection_json = 12; // tanpa PIC, catatan review atau sumber API internal
+}
+message ActivationAck {
+  string protocol = 1;
+  string command_id = 2;
+  string form_id = 3;
+  string entity_id = 4;
+  string unit_id = 5;
+  int64 sequence = 6;
+  int32 version = 7;
+  string version_hash = 8;
+  string status = 9;
+  string result = 10;        // APPLIED; penolakan tidak mengubah status efektif
+  string signature = 11;     // HMAC identitas sesuai kontrak aktivasi
+}
+
+// Kanal privat Form Schema -> Submission; izin objek dibuktikan kembali oleh produsen HTTP.
+service SubmissionResponses {
+  rpc Manage(ResponseCommand) returns (ResponseResult);
+  rpc Export(ResponseCommand) returns (stream ExportChunk);
+  rpc Download(ResponseCommand) returns (stream AttachmentChunk);
+}
+message ResponseCommand {
+ string form_id = 1;
+ string entity_id = 2;
+ string unit_id = 3;
+ string actor_id = 4;
+ string access = 5; // OWNER atau GRADER, tidak berasal dari body browser
+ string action = 6; // SUMMARY, LIST, READ, GRADE, RELEASE
+ bytes payload_json = 7;
+}
+message ResponseResult { bytes body_json = 1; }
+message AttachmentChunk {
+  string name = 1;
+  string mime = 2;
+  int64 size = 3;
+  bytes data = 4;
+}
+
+message ExportChunk { bytes csv = 1; }

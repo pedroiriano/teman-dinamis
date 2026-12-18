@@ -1,0 +1,19 @@
+services:
+  gateway:
+    environment:
+      TD_LOCAL_PORT: ${TEMAN_DINAMIS_PORT:-18080}
+    volumes:
+      - ./infra/nginx/podman-entrypoint.sh:/podman-entrypoint.sh:ro
+      - ./infra/nginx/default.conf:/td-nginx-default.conf:ro
+    # Override the entrypoint to run the bind-mounted file through sh even when
+    # the Windows host does not preserve its executable bit.
+    entrypoint: ["/bin/sh", "/podman-entrypoint.sh"]
+    command: ["nginx", "-g", "daemon off;"]
+
+secrets:
+  notification_webhook_targets:
+    file: ${TD_NOTIFICATION_TARGETS_FILE:-./.local/secrets/notification_webhook_targets.json}
+
+volumes:
+  postgres_data_alpine:
+    name: ${TD_PODMAN_POSTGRES_VOLUME:-teman-dinamis_postgres_data_alpine}

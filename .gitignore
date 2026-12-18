@@ -1,0 +1,33 @@
+# Direktori runtime, rahasia, dan kredensial lokal (JANGAN pernah masuk Git)
+/.local/
+/.env
+/.env.*
+!/.env.example
+/docs/kredensial/
+/kredensial-sa.txt
+*kredensial*.txt
+
+# Kunci privat, sertifikat lokal, cadangan database, dan arsip build
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+*.srl
+*.csr
+*.dump
+*.bak
+*.tar
+*.tar.gz
+*.tgz
+
+# Dependensi dan artefak build frontend/backend
+/web-client/node_modules/
+/web-client/dist/
+/services/**/*.exe
+
+# Berkas sementara OS, editor, dan dokumen Word
+*.log
+.DS_Store
+Thumbs.db
+~$*.docx

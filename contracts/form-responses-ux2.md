@@ -1,0 +1,19 @@
+# Kontrak respons, penilaian dan penyematan formulir
+
+## Respons dan penilaian privat
+
+Form Schema memeriksa sesi IAM, penugasan aktif pada entitas/unit, identitas formulir dan kepemilikan atau penugasan Penilai. `POST /api/forms/entities/{entity}/drafts/{draft}/responses/{operation}?unit={unit}` menerima `summary`, `list`, `read`, `grade` dan `release` untuk pemilik. `grading-responses` menyediakan `list`, `read` dan `grade` untuk pemilik dan Penilai yang masih ditugaskan pada formulir itu. Hak Penilai dibatasi pada respons kuis. Akses Lihat/Edit dan jabatan admin tidak memberikan izin ini. `GET .../responses/export?unit={unit}&version={version}` mengalirkan CSV untuk pemilik saja.
+
+Form Schema meneruskan aktor, tindakan, scope dan akses yang telah diverifikasi melalui `SubmissionResponses` dengan mTLS. Submission Engine menerapkan RLS dan mengikat semua kueri pada formulir. Daftar memakai kursor 20 baris yang terikat ke formulir, versi dan pencarian. Ringkasan dihitung dari database. Distribusi per versi membatasi hasil ke 100 kategori teratas. Ekspor memakai label versi dan menetralkan awalan formula. Pilih format teks saat mengimpor NIK atau kode dengan nol di depan.
+
+Nilai memakai kunci, rubrik, konfigurasi dan jalur pertanyaan versi terbit yang dikerjakan. Nilai kosong saat menunggu penilaian berbeda dari skor nol. Pertanyaan yang tidak dilalui tidak masuk maksimum. Koreksi memakai `response_id`, `revision`, `request_id` dan skor eksplisit. Koreksi atas nilai terlepas memerlukan konfirmasi pemilik. Kebijakan `WHEN_GRADED` melepas nilai ketika penilaian tuntas. Kebijakan `MANUAL` menunggu tindakan pemilik. Konflik revisi mengembalikan HTTP 409. Permintaan berulang dengan ID dan payload sama mengembalikan hasil tersimpan. Status nilai, audit aktor dan perintah, serta event `grade.updated.v1` atau `grade.released.v1` disimpan pada transaksi yang sama.
+
+## Hasil peserta
+
+Intake kuis mengembalikan `result_access_token` di luar objek tanda terima. Token terenkripsi terikat ke respons dan versi yang direkonsiliasi melalui ledger. Tujuan kriptografi berbeda dari tiket pengisian. Halaman `/result/{form}#access=...` membaca token dari fragmen dan mengirimnya pada body `POST /api/respond/forms/{form}/result`. URL server, log permintaan normal dan tanda terima unduhan tidak memuat token. Hanya informasi yang diizinkan oleh konfigurasi versi dapat diperlihatkan setelah nilai dilepas. Token aktif hingga batas akses tanda terima lokal, yaitu 30 hari. Siapa pun yang memegang tautan dapat melihat hasil yang dilepas dalam jangka itu. Ini tautan privat pembawa izin. Identitas peserta melalui SSO mengikuti R4.3.
+
+## Domain embed
+
+Pemilik mengisi `embed_origins` di pengaturan publikasi. Pengaturan menerima maksimal 10 origin eksplisit (`https://host[:port]`), dengan HTTP loopback untuk pengembangan. Wildcard, kredensial, jalur, query, fragmen dan origin tidak sah ditolak. Daftar baru berlaku ketika publisher dan Submission Engine menyelesaikan aktivasi versi. Penghapusan membatasi pemuatan berikutnya. Untuk formulir publik yang efektif, Nginx menerbitkan `frame-ancestors 'self'` beserta origin tambahan dari snapshot. Halaman pengelola, hasil pribadi dan mode nonpublik mempertahankan proteksi terhadap framing. Kebijakan indeks dan cache tetap terpisah dari izin embed.
+
+Migrasi Submission 003 menambah identitas respons global pada ledger, penyimpanan kemampuan hasil, tabel nilai/perintah ber-RLS dan jenis event nilai. Pembacaan respons historis menggunakan snapshot, dan proyeksi yang sudah dikirim dipakai kembali ketika menutup atau membuka versi lama. Data jawaban dari sebelum penyimpanan nilai dapat tampil sebagai belum dinilai hingga penilaian disimpan. Unggahan aset dan tanda tangan, kanal notifikasi, laporan organisasi serta pilihan format ekspor tambahan mengikuti fase terkait.

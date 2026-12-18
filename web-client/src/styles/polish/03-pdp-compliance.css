@@ -1,0 +1,269 @@
+/* ===== Fase P1: Pelindungan Data Pribadi (UU No. 27/2022) ===== */
+.pdp-badge,
+.pdp-badge-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.2;
+  padding: 0.22rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  vertical-align: middle;
+}
+.pdp-badge.is-general,
+.pdp-badge-btn.is-general {
+  background: #fef5e7;
+  color: #7c4a03;
+  border-color: #f3d299;
+}
+.pdp-badge.is-specific,
+.pdp-badge-btn.is-specific {
+  background: #fdecec;
+  color: #8f1d24;
+  border-color: #f1b7bc;
+}
+.pdp-badge.is-overridden {
+  background: #eef4f1;
+  color: #2f5d47;
+  border-color: #c5dfd2;
+}
+.pdp-badge-btn {
+  cursor: pointer;
+  min-height: auto;
+}
+.pdp-badge-btn:hover {
+  filter: brightness(0.97);
+}
+
+.pdp-inline-banner {
+  margin: 0.55rem 0 0.75rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+  font-size: 0.83rem;
+  line-height: 1.45;
+  border: 1px solid #e6d5b8;
+  background: #fffaf0;
+  color: #5b3806;
+}
+.pdp-inline-banner.is-specific {
+  border-color: #ebb5ba;
+  background: #fff4f5;
+  color: #6e161d;
+}
+.pdp-inline-banner.is-overridden {
+  border-color: #c7e0d4;
+  background: #f3faf6;
+  color: #214e3a;
+}
+.pdp-inline-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.pdp-inline-head > span {
+  flex: 1 1 16rem;
+}
+.pdp-inline-note {
+  display: block;
+  margin-top: 0.35rem;
+  opacity: 0.9;
+}
+.pdp-override-toggle {
+  font-size: 0.78rem;
+  padding: 0.25rem 0.55rem;
+  min-height: 30px;
+  white-space: nowrap;
+}
+.pdp-override-box {
+  margin-top: 0.6rem;
+  padding-top: 0.6rem;
+  border-top: 1px dashed rgba(91, 56, 6, 0.25);
+  display: grid;
+  gap: 0.45rem;
+}
+.pdp-override-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.pdp-summary-card {
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  border: 1px solid #dfd7ee;
+  background: #f8f5fc;
+  margin-bottom: 1rem;
+}
+.pdp-summary-card.is-clean {
+  border-color: #c7e0d4;
+  background: #f2faf5;
+}
+.pdp-summary-card.is-general {
+  border-color: #f0d096;
+  background: #fffaf0;
+}
+.pdp-summary-card.is-specific {
+  border-color: #ebb5ba;
+  background: #fff4f5;
+}
+.pdp-finding-list {
+  margin: 0.5rem 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.35rem;
+}
+.pdp-cap-status {
+  margin: 0.6rem 0 0;
+  padding-top: 0.55rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  font-size: 0.85rem;
+}
+.pdp-inline-warn {
+  margin: 0.4rem 0 0.75rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  background: #fef5e7;
+  border: 1px solid #f0d096;
+  color: #6b3f04;
+  font-size: 0.86rem;
+}
+.pdp-declaration-form {
+  display: grid;
+  gap: 0.65rem;
+  border: 1px solid #e4dcf0;
+  border-radius: 12px;
+  padding: 1rem;
+  background: #ffffff;
+}
+
+.pdp-publish-checklist {
+  margin: 0.75rem 0;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  border: 1px solid #f0d096;
+  background: #fffaf0;
+  color: #4f3105;
+}
+.pdp-publish-checklist.is-specific {
+  border-color: #ebb5ba;
+  background: #fff4f5;
+  color: #64151b;
+}
+.pdp-publish-checklist h4 {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.4rem;
+  font-size: 0.94rem;
+}
+.pdp-checklist-items {
+  list-style: none;
+  margin: 0.45rem 0 0.65rem;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+}
+.pdp-checklist-items li.is-ok {
+  color: #1f5c3f;
+}
+.pdp-checklist-items li.is-fail {
+  color: #8f1d24;
+  font-weight: 600;
+}
+.pdp-ack-check {
+  margin-top: 0.5rem;
+  padding-top: 0.55rem;
+  border-top: 1px dashed rgba(0, 0, 0, 0.14);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.pdp-guide-box {
+  margin: 1rem 0;
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  background: #f6f2fb;
+  border: 1px solid #ded5ee;
+}
+.pdp-guide-box h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0;
+}
+
+/* Kartu Pemberitahuan Privasi di Halaman Responden */
+.pdp-privacy-notice {
+  margin: 1rem 0 1.25rem;
+  padding: 1rem 1.15rem;
+  border-radius: 14px;
+  border: 1px solid #d9d0ea;
+  background: linear-gradient(180deg, #faf8fe 0%, #f4f9f6 100%);
+  color: #252136;
+}
+.pdp-privacy-notice.is-specific {
+  border-color: #eab5ba;
+  background: linear-gradient(180deg, #fff8f8 0%, #fdf5f6 100%);
+}
+.pdp-notice-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+.pdp-notice-head h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  font-size: 1rem;
+}
+.pdp-notice-lead {
+  margin: 0 0 0.7rem;
+  font-size: 0.87rem;
+  color: #463f5b;
+}
+.pdp-notice-dl {
+  margin: 0 0 0.85rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 0.55rem 1rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid #e7e0f2;
+  font-size: 0.84rem;
+}
+.pdp-notice-dl dt {
+  font-weight: 700;
+  color: #4a3d6d;
+  font-size: 0.77rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.pdp-notice-dl dd {
+  margin: 0.15rem 0 0;
+  color: #231f33;
+  overflow-wrap: anywhere;
+}
+.pdp-consent-box {
+  padding: 0.7rem 0.85rem;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1.5px solid #c9bde0;
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: #1f1b30;
+}
+.pdp-consent-box.has-error {
+  border-color: #b4232a;
+  background: #fff5f5;
+}
+

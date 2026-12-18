@@ -1,0 +1,29 @@
+{
+  "fields": [
+    {"id":"10000000-0000-4000-8000-000000000001","type":"radio_group","label":"Pilihan","required":true,"options":[{"id":"10000000-0000-4000-8000-000000000011","label":"Satu"},{"id":"10000000-0000-4000-8000-000000000012","label":"Dua"}]},
+    {"id":"10000000-0000-4000-8000-000000000002","type":"checkbox_group","label":"Jamak","required":false,"options":[{"id":"10000000-0000-4000-8000-000000000021","label":"Satu"},{"id":"10000000-0000-4000-8000-000000000022","label":"Dua"}]},
+    {"id":"10000000-0000-4000-8000-000000000003","type":"text_short","label":"Teks","required":true,"config":{"max_length":50}},
+    {"id":"10000000-0000-4000-8000-000000000004","type":"text_long","label":"Esai","required":true},
+    {"id":"10000000-0000-4000-8000-000000000005","type":"linear_scale","label":"Angka","required":true,"config":{"scale_start":0,"scale_end":10}}
+  ],
+  "cases":[
+    {"name":"valid-empty-draft","valid":true,"config":{"schema_version":1,"release_policy":"MANUAL","visibility":{"total_score":true},"questions":[]}},
+    {"name":"valid-single-choice","valid":true,"config":{"schema_version":1,"release_policy":"WHEN_GRADED","visibility":{"total_score":true,"correct_answers":false},"questions":[{"field_id":"10000000-0000-4000-8000-000000000001","strategy":"AUTO","points":2,"answer":"10000000-0000-4000-8000-000000000011","feedback":{"correct":"Benar sintetis","incorrect":"Coba kembali"}}]}},
+    {"name":"valid-exact-set","valid":true,"config":{"schema_version":1,"release_policy":"MANUAL","questions":[{"field_id":"10000000-0000-4000-8000-000000000002","strategy":"AUTO","points":1000,"answer":["10000000-0000-4000-8000-000000000021","10000000-0000-4000-8000-000000000022"],"feedback":{}}]}},
+    {"name":"valid-text-alternatives","valid":true,"config":{"schema_version":1,"release_policy":"MANUAL","questions":[{"field_id":"10000000-0000-4000-8000-000000000003","strategy":"AUTO","points":1,"text_match":"FOLD","text_answers":["Depok","Kota Depok"],"feedback":{}}]}},
+    {"name":"valid-manual-rubric","valid":true,"config":{"schema_version":1,"release_policy":"MANUAL","questions":[{"field_id":"10000000-0000-4000-8000-000000000004","strategy":"MANUAL","points":4,"rubric":[{"label":"Ketepatan","description":"Sesuai konteks","points":3},{"label":"Kejelasan","points":1}],"feedback":{"general":"Pembahasan sintetis"}}]}},
+    {"name":"valid-zero-key","valid":true,"config":{"schema_version":1,"release_policy":"MANUAL","questions":[{"field_id":"10000000-0000-4000-8000-000000000005","strategy":"AUTO","points":1,"answer":0,"feedback":{}}]}},
+    {"name":"invalid-schema-version","valid":false,"config":{"schema_version":2,"release_policy":"MANUAL","questions":[]}},
+    {"name":"invalid-release","valid":false,"config":{"schema_version":1,"release_policy":"NOW","questions":[]}},
+    {"name":"invalid-field","valid":false,"config":{"schema_version":1,"release_policy":"MANUAL","questions":[{"field_id":"10000000-0000-4000-8000-000000000099","strategy":"MANUAL","points":1,"feedback":{}}]}},
+    {"name":"invalid-option","valid":false,"config":{"schema_version":1,"release_policy":"MANUAL","questions":[{"field_id":"10000000-0000-4000-8000-000000000001","strategy":"AUTO","points":1,"answer":"10000000-0000-4000-8000-000000000022","feedback":{}}]}},
+    {"name":"invalid-duplicate-choices","valid":false,"config":{"schema_version":1,"release_policy":"MANUAL","questions":[{"field_id":"10000000-0000-4000-8000-000000000002","strategy":"AUTO","points":1,"answer":["10000000-0000-4000-8000-000000000021","10000000-0000-4000-8000-000000000021"],"feedback":{}}]}},
+    {"name":"invalid-empty-optional-key","valid":false,"config":{"schema_version":1,"release_policy":"MANUAL","questions":[{"field_id":"10000000-0000-4000-8000-000000000002","strategy":"AUTO","points":1,"answer":[],"feedback":{}}]}},
+    {"name":"invalid-fold-duplicate","valid":false,"config":{"schema_version":1,"release_policy":"MANUAL","questions":[{"field_id":"10000000-0000-4000-8000-000000000003","strategy":"AUTO","points":1,"text_match":"FOLD","text_answers":["Depok","DEPOK"],"feedback":{}}]}},
+    {"name":"invalid-rubric-sum","valid":false,"config":{"schema_version":1,"release_policy":"MANUAL","questions":[{"field_id":"10000000-0000-4000-8000-000000000004","strategy":"MANUAL","points":4,"rubric":[{"label":"Ketepatan","points":3}],"feedback":{}}]}},
+    {"name":"invalid-zero-points","valid":false,"config":{"schema_version":1,"release_policy":"MANUAL","questions":[{"field_id":"10000000-0000-4000-8000-000000000004","strategy":"MANUAL","points":0,"feedback":{}}]}},
+    {"name":"invalid-auto-essay","valid":false,"config":{"schema_version":1,"release_policy":"MANUAL","questions":[{"field_id":"10000000-0000-4000-8000-000000000004","strategy":"AUTO","points":1,"answer":"Sintetis","feedback":{}}]}},
+    {"name":"invalid-out-of-range-key","valid":false,"config":{"schema_version":1,"release_policy":"MANUAL","questions":[{"field_id":"10000000-0000-4000-8000-000000000005","strategy":"AUTO","points":1,"answer":11,"feedback":{}}]}},
+    {"name":"invalid-manual-key","valid":false,"config":{"schema_version":1,"release_policy":"MANUAL","questions":[{"field_id":"10000000-0000-4000-8000-000000000004","strategy":"MANUAL","points":1,"answer":"Kunci","feedback":{}}]}}
+  ]
+}

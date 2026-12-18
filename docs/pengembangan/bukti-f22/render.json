@@ -1,0 +1,52 @@
+{
+  "browser": "157.0.4341.60",
+  "viewport": "390x844",
+  "cpu": "11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz",
+  "logicalCPU": 8,
+  "memoryGiB": 16,
+  "measurements": [
+    {
+      "questions": 10,
+      "visible": 9,
+      "operation": "click-to-next-animation-frame",
+      "samplesMs": [
+        17.3,
+        16.9,
+        17.1,
+        16.8,
+        16.1,
+        17.7,
+        15.3,
+        16.9,
+        17.1,
+        16.8
+      ],
+      "medianMs": 16.9,
+      "p95Ms": 17.7,
+      "maxMs": 17.7
+    },
+    {
+      "questions": 100,
+      "visible": 90,
+      "operation": "click-to-next-animation-frame",
+      "samplesMs": [
+        19.5,
+        22.6,
+        25.2,
+        29.7,
+        30,
+        16.4,
+        17.1,
+        17.9,
+        16.6,
+        16.4
+      ],
+      "medianMs": 18.7,
+      "p95Ms": 30,
+      "maxMs": 30
+    }
+  ],
+  "boundary": "Klik membuka preview hingga requestAnimationFrame berikutnya dan pembacaan getBoundingClientRect; termasuk commit React dan layout, tanpa HTTP/login/pengambilan data. Bukan waktu paint GPU atau SLA perangkat lain.",
+  "method": "2 pemanasan, 10 sampel per ukuran, tanpa CPU throttling; p95 nearest-rank pada 10 sampel sama dengan maksimum.",
+  "schema": "10 tipe masing-masing 1 kali/10 kali; setiap pilihan 2 opsi, setiap matriks 1 baris dan 2 kolom, rating 1-5; satu field kondisional per kelompok tidak aktif saat pengukuran."
+}

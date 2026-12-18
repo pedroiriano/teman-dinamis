@@ -1,0 +1,70 @@
+name: Fondasi Teman Dinamis
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  local-stack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6.0.1
+      - name: Siapkan Compose terpin dan rahasia uji sintetis
+        shell: pwsh
+        run: ./scripts/setup-local.ps1
+      - name: Uji kontrak dan seluruh modul Go pada Go 1.27.5 terpin
+        run: |
+          docker run --rm -v "$PWD:/work:ro" -w /work \
+            docker.io/library/golang:1.27.5-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1 \
+            sh -eu -c '
+              cp -a /work/contracts /tmp/contracts
+              cd /tmp/contracts && go test ./...
+            '
+      - name: Validasi konfigurasi, bangun image, dan jalankan stack
+        shell: pwsh
+        run: |
+          ./scripts/compose.ps1 config --quiet
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          ./scripts/compose.ps1 up --build --detach --wait --wait-timeout 210
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          ./scripts/compose.ps1 stop form-publisher
+      - name: Uji integrasi lokal
+        shell: pwsh
+        run: ./scripts/smoke-local.ps1
+      - name: Uji login, MFA, dan isolasi IAM
+        shell: pwsh
+        run: ./scripts/smoke-iam.ps1
+      - name: Uji draf dan konflik revisi
+        run: node scripts/smoke-drafts.cjs
+      - name: Uji batas kepemilikan dan ACL R1.1
+        run: node scripts/smoke-r11-access.cjs
+      - name: Uji kelola akses kolaborator dan penilai R1.3
+        run: node scripts/smoke-r13-access.cjs
+      - name: Uji beranda dan koleksi R2.1
+        run: node scripts/smoke-r21-collection.cjs
+      - name: Uji template, folder dan favorit R2.2
+        run: node scripts/smoke-r22-collection.cjs
+      - name: Uji tema, riwayat dan pemulihan revisi R3.1
+        run: node scripts/smoke-r31-revisions.cjs
+      - name: Uji 13 tipe dan profil skema R3.2
+        run: node scripts/smoke-r32-schema.cjs
+      - name: Uji layout, percabangan, dan impor pertanyaan R3.3
+        run: node scripts/smoke-r33-layout.cjs
+      - name: Uji konfigurasi dan privasi kuis R3.4
+        run: node scripts/smoke-r34-quiz.cjs
+      - name: Uji sepuluh tipe dan kompatibilitas draf
+        run: node scripts/smoke-schema.cjs
+      - name: Uji jadwal dan kompatibilitas migrasi publikasi
+        run: |
+          node scripts/test-publication-time.mjs
+          node scripts/smoke-publication-migration.cjs
+      - name: Uji publikasi mandiri dan produsen dengan consumer sintetis
+        run: |
+          node scripts/smoke-owner-legacy.cjs
+          node scripts/smoke-publication.cjs
+      - name: Uji aktivasi gRPC dan mTLS aktual R4.1a
+        run: node scripts/smoke-r41a-activation.cjs
+      - name: Uji intake, kuota dan receipt aktual R4.1b
+        run: node scripts/smoke-r41b-intake.cjs --api-only

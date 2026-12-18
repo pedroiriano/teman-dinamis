@@ -1,0 +1,31 @@
+{
+  "name": "Teman Dinamis · Pemerintah Kota Depok",
+  "short_name": "Teman Dinamis",
+  "description": "Platform Formulir, Survei, Kuis, dan Daftar Hadir Pemerintah Kota Depok.",
+  "lang": "id",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#faf8fd",
+  "theme_color": "#f4f1fa",
+  "icons": [
+    {
+      "src": "/brand/teman-dinamis-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/brand/teman-dinamis-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/brand/teman-dinamis-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

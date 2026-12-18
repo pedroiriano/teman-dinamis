@@ -1,0 +1,157 @@
+/* Palet yang sama mewarnai kanvas aplikasi dan swatch. Token --form-* tetap milik formulir. */
+[data-aura="botani"] {
+  --ui-canvas: #faf8fe;
+  --ui-primary: #614486;
+  --ui-lavender: #efe6fa;
+  --ui-mint: #dff4e9;
+  --ui-peach: #ffe9dd;
+  --ui-butter: #fff2ce;
+  --ui-border: #e5d9ee;
+}
+[data-aura="langit"] {
+  --ui-canvas: #f5faff;
+  --ui-primary: #2e5681;
+  --ui-lavender: #e0efff;
+  --ui-mint: #d9f4f4;
+  --ui-peach: #eae6fc;
+  --ui-butter: #fff2d3;
+  --ui-border: #d4e3f1;
+}
+[data-aura="persik"] {
+  --ui-canvas: #fff9f3;
+  --ui-primary: #844635;
+  --ui-lavender: #ffe7d8;
+  --ui-mint: #e9f3da;
+  --ui-peach: #ffdee5;
+  --ui-butter: #fff0c3;
+  --ui-border: #eedcce;
+}
+[data-aura="mint"] {
+  --ui-canvas: #f5fcf8;
+  --ui-primary: #265f50;
+  --ui-lavender: #ddf3e9;
+  --ui-mint: #e8f4d7;
+  --ui-peach: #ddecfa;
+  --ui-butter: #fff1cd;
+  --ui-border: #d5e7df;
+}
+[data-aura="lavender"] {
+  --ui-canvas: #fcf7ff;
+  --ui-primary: #6b4085;
+  --ui-lavender: #f2e1fb;
+  --ui-mint: #e4eaff;
+  --ui-peach: #ffdeee;
+  --ui-butter: #ffeedb;
+  --ui-border: #e9d7ee;
+}
+
+html[data-aura] {
+  --aura-active: color-mix(in srgb, var(--ui-primary) 12%, var(--ui-lavender));
+  --aura-band: linear-gradient(90deg, var(--aura-active), var(--ui-mint) 52%, var(--ui-peach));
+  --scroll-thumb: color-mix(in srgb, var(--ui-primary) 60%, var(--ui-lavender));
+  background-color: var(--ui-canvas);
+}
+html[data-aura] body {
+  background-color: var(--ui-canvas);
+  background-image: radial-gradient(ellipse at 8% 0, var(--ui-lavender), transparent 64%),
+    radial-gradient(ellipse at 95% 5%, var(--ui-mint), transparent 60%);
+  background-size: 100% min(28rem, 60vh);
+  background-repeat: no-repeat;
+}
+html[data-aura] .site-header {
+  background: color-mix(in srgb, var(--ui-lavender) 48%, var(--ui-surface));
+  border-color: var(--ui-border);
+}
+html[data-aura] :is(.site-header, .site-footer)::before { background: var(--aura-band); }
+html[data-aura] :is(.topbar-link, .site-brand-link, .topbar-dropdown > summary, .topbar-subitem):hover {
+  background: var(--ui-lavender);
+}
+html[data-aura] :is(.topbar-link, .site-brand-link, .topbar-subitem)[aria-current="page"],
+html[data-aura] :is(.topbar-dropdown.is-active, .topbar-dropdown[open], .account-menu[open]) > summary {
+  background: var(--aura-active);
+  color: var(--ui-primary);
+}
+html[data-aura] :is(.account-menu-content, .topbar-dropdown-panel, .login-layout > section, .footer-pill) {
+  border-color: var(--ui-border);
+}
+html[data-aura] :is(.account-menu-content .secondary, .topbar-subitem-icon, .dashboard-search, .dashboard-welcome) {
+  background: var(--ui-lavender);
+  color: var(--ui-primary);
+}
+html[data-aura] .dashboard-create > button:first-child { border-color: var(--ui-border); }
+html[data-aura] .data-table tbody tr[data-selected="true"] { background: var(--ui-lavender); }
+html[data-aura] .site-footer {
+  background: linear-gradient(180deg, var(--ui-canvas), var(--ui-lavender)) !important;
+  border-color: var(--ui-border);
+}
+html[data-aura] :is(.site-header, .aura-dialog) :focus-visible {
+  outline: 3px solid var(--ui-primary);
+  outline-offset: 2px;
+}
+
+.aura-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding-inline: .7rem;
+  background: var(--ui-lavender);
+  color: var(--ui-primary);
+}
+.workspace-dialog.aura-dialog {
+  box-sizing: border-box;
+  width: min(34rem, calc(100% - 1.5rem));
+  padding: clamp(.9rem, 4vw, 1.5rem);
+  border-color: var(--ui-border);
+  background: var(--ui-surface);
+}
+.aura-dialog .dialog-heading { flex-wrap: wrap; }
+.aura-dialog .dialog-heading > button { background: var(--ui-lavender); color: var(--ui-primary); }
+.aura-intro { margin: 0 0 .9rem; }
+.aura-options { border: 0; padding: 0; margin: 0; min-width: 0; }
+.aura-options legend { padding: 0 0 .55rem; font-weight: 650; }
+.aura-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem; }
+.aura-option {
+  display: grid;
+  gap: .55rem;
+  align-content: start;
+  margin: 0;
+  padding: .45rem;
+  border: 1px solid var(--ui-border);
+  border-radius: .8rem;
+  background: var(--ui-surface);
+  cursor: pointer;
+}
+.aura-option:hover { border-color: var(--ui-primary); }
+.aura-option:has(:checked) {
+  box-shadow: inset 0 0 0 1px var(--ui-primary);
+  border-color: var(--ui-primary);
+  background: var(--ui-lavender);
+}
+.aura-option:has(:focus-visible) { outline: 3px solid var(--ui-primary); outline-offset: 2px; }
+.aura-swatch {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1fr;
+  gap: .25rem;
+  padding: .3rem;
+  min-height: 2.5rem;
+  border-radius: .5rem;
+  background: var(--ui-canvas);
+  border: 1px solid var(--ui-border);
+}
+.aura-swatch i { border-radius: .3rem; background: var(--ui-lavender); }
+.aura-swatch i:nth-child(2) { background: var(--ui-mint); }
+.aura-swatch i:nth-child(3) { background: var(--ui-peach); }
+.aura-option-label { display: flex; align-items: center; gap: .35rem; font-weight: 650; }
+.aura-option input[type="radio"] {
+  flex: 0 0 auto;
+  width: 1rem;
+  height: 1rem;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  accent-color: var(--ui-primary);
+  outline: none;
+}
+@media (max-width: 31rem) {
+  .aura-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

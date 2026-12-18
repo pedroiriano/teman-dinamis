@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="104" height="104" viewBox="0 0 104 104" role="img" aria-labelledby="title">
+  <title id="title">Monogram Teman Dinamis</title>
+  <rect width="104" height="104" rx="28" fill="#2D3142"/>
+  <path d="M29 29v31c0 10 6 16 16 16" fill="none" stroke="#C4B9E4" stroke-width="11" stroke-linecap="round"/>
+  <path d="M18 44h29" fill="none" stroke="#C4B9E4" stroke-width="11" stroke-linecap="round"/>
+  <path d="M82 26v32a15 15 0 1 1-15-15h4" fill="none" stroke="#A8DECF" stroke-width="11" stroke-linecap="round"/>
+  <circle cx="59" cy="25" r="5.5" fill="#F5BDA8"/>
+</svg>

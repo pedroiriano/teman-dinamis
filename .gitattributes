@@ -1,0 +1,2 @@
+*.sh text eol=lf
+infra/postgres/CVE-2026-6653.patch -text

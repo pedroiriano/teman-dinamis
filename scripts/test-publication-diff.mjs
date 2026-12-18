@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import { presentDifference } from '../web-client/src/fields/version-diff.js';
+const before = { fields: [{ id: 'field-id', label: 'Layanan', options: [{ id: 'option-id', label: 'Lama' }] }] };
+const after = { fields: [{ id: 'field-id', label: 'Layanan baru', options: [{ id: 'option-id', label: 'Baru' }] }] };
+const label = presentDifference({ path: 'fields[field-id].label', before: 'Layanan', after: 'Layanan baru' }, before, after);
+assert.equal(label.label, 'Label: Layanan');
+assert(!label.label.includes('field-id'));
+const option = presentDifference({ path: 'fields[field-id].condition.value', before: 'option-id', after: 'option-id' }, before, after);
+assert.equal(option.beforeDisplay, 'Lama'); assert.equal(option.afterDisplay, 'Baru');
+const order = presentDifference({ path: 'fields.$order', before: 'field-id', after: 'field-id' }, before, after);
+assert.equal(order.beforeDisplay, 'Layanan'); assert.equal(order.afterDisplay, 'Layanan baru');
+console.log('PASS presentasi diff memakai label historis tanpa UUID mentah.');

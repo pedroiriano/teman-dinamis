@@ -1,0 +1,491 @@
+/* ===== Kanonis Data Tables: Toolbar, Live Search, Filter, Export, ColVis, Sorting, Bulk Selection, Pagination & Responsive ===== */
+.dt-wrapper {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.65rem;
+  margin-top: 0.35rem;
+  min-width: 0;
+}
+.dt-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 0.85rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: 0.8rem;
+  background: #f8f5fc;
+  border: 1px solid #e4dcf1;
+}
+.dt-toolbar-left,
+.dt-toolbar-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.65rem;
+  min-width: 0;
+}
+.dt-toolbar-right {
+  flex: 1 1 18rem;
+  justify-content: flex-end;
+}
+.dt-size-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.83rem;
+  color: #463f5b;
+}
+.dt-size-control label {
+  margin: 0;
+  font-weight: 600;
+}
+.dt-size-control select {
+  width: auto;
+  min-width: 5.2rem;
+  min-height: 2rem;
+  padding: 0.22rem 0.55rem;
+  font-size: 0.83rem;
+  border-radius: 0.5rem;
+  background: #ffffff;
+}
+.dt-filter-control {
+  min-width: 9.5rem;
+  max-width: 16rem;
+}
+.dt-search-control {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: 1 1 12rem;
+  max-width: 18rem;
+  min-width: 10rem;
+}
+.dt-search-icon {
+  position: absolute;
+  left: 0.6rem;
+  color: #746b8e;
+  pointer-events: none;
+}
+.dt-search-control input {
+  width: 100%;
+  min-height: 2.15rem;
+  padding: 0.3rem 1.85rem 0.3rem 2rem;
+  font-size: 0.84rem;
+  border-radius: 0.55rem;
+  background: #ffffff;
+  border: 1px solid #d7cce9;
+  box-sizing: border-box;
+}
+.dt-search-clear {
+  position: absolute;
+  right: 0.25rem;
+  min-width: 1.65rem;
+  min-height: 1.65rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #635a7e;
+  font-size: 1rem;
+  line-height: 1;
+  border-radius: 0.4rem;
+}
+.dt-search-clear:hover {
+  background: #ede6f7;
+  color: #2c1f4d;
+}
+.dt-reset-btn {
+  min-height: 2.1rem;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.8rem;
+  color: #5b3b8c;
+  white-space: nowrap;
+}
+.dt-tool-menu {
+  position: relative;
+}
+.dt-tool-trigger {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.15rem;
+  padding: 0.28rem 0.68rem;
+  border-radius: 0.55rem;
+  border: 1px solid #d7cce9;
+  background: #ffffff;
+  color: #362d4e;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.dt-tool-trigger::-webkit-details-marker {
+  display: none;
+}
+.dt-tool-trigger:hover {
+  background: #f1eafb;
+  border-color: #bfaee0;
+}
+.dt-tool-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.05rem 0.38rem;
+  border-radius: 999px;
+  background: #efe7fb;
+  color: #4d3584;
+  font-size: 0.72rem;
+}
+.dt-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.15rem !important;
+  padding: 0.28rem 0.65rem !important;
+  font-size: 0.82rem !important;
+  white-space: nowrap;
+}
+.dt-tool-panel {
+  min-width: 13.5rem;
+  max-width: min(18rem, calc(100vw - 1.5rem));
+  padding: 0.65rem;
+  border-radius: 0.75rem;
+  background: #ffffff;
+  border: 1px solid #d9cde9;
+  box-shadow: 0 10px 28px rgba(45, 35, 75, 0.14);
+}
+.dt-colvis-list,
+.dt-export-actions {
+  display: grid;
+  gap: 0.4rem;
+}
+.dt-colvis-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.25rem 0.35rem;
+  border-radius: 0.45rem;
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: #332b49;
+  cursor: pointer;
+}
+.dt-colvis-item:hover {
+  background: #f6f1fc;
+}
+.dt-colvis-item input {
+  width: auto;
+  min-height: auto;
+  margin: 0;
+}
+.dt-colvis-reset {
+  margin-top: 0.25rem;
+  border-top: 1px solid #ece5f6;
+  padding-top: 0.45rem;
+  font-size: 0.8rem;
+  text-align: left;
+}
+.dt-export-actions button {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  min-height: 2.1rem;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.82rem;
+}
+.dt-status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 0.85rem;
+  padding: 0 0.2rem;
+}
+.dt-summary {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  color: #554f6b;
+  font-weight: 500;
+}
+.dt-mobile-select-all,
+.dt-mobile-sort {
+  display: none;
+}
+.dt-mobile-select-all {
+  min-height: 1.9rem;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.78rem;
+}
+.dt-table.is-compact thead th {
+  padding: 0.42rem 0.6rem;
+  font-size: 0.77rem;
+}
+.dt-table.is-compact tbody th,
+.dt-table.is-compact tbody td {
+  padding: 0.4rem 0.6rem;
+  font-size: 0.82rem;
+}
+
+.dt-bulk-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.85rem;
+  padding: 0.55rem 0.85rem;
+  border-radius: 0.75rem;
+  background: #efe7fb;
+  border: 1px solid #d4c3ef;
+  color: #2c1f4d;
+}
+.dt-bulk-count {
+  font-size: 0.85rem;
+}
+.dt-bulk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+.dt-bulk-actions button {
+  min-height: 2rem;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.82rem;
+}
+
+.dt-scroll {
+  border-radius: 0.85rem;
+  border: 1px solid #e3daf0;
+  background: #ffffff;
+  overflow-x: auto;
+}
+.dt-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 0.86rem;
+}
+.dt-table thead th {
+  background: #f3edf9;
+  color: #31284b;
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-align: left;
+  padding: 0.62rem 0.75rem;
+  border-bottom: 1px solid #dfd4ef;
+  white-space: nowrap;
+}
+.dt-table thead th.data-table-check,
+.dt-table tbody td.data-table-check {
+  width: 2.5rem;
+  text-align: center;
+  padding-left: 0.6rem;
+  padding-right: 0.4rem;
+}
+.dt-table thead th.dt-col-actions,
+.dt-table tbody td.dt-cell-actions {
+  text-align: right;
+  white-space: nowrap;
+}
+.dt-table tbody th,
+.dt-table tbody td {
+  padding: 0.68rem 0.75rem;
+  border-bottom: 1px solid #efe9f7;
+  vertical-align: middle;
+  text-align: left;
+  font-weight: 400;
+}
+.dt-table tbody tr:last-child th,
+.dt-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.dt-table tbody tr:hover {
+  background: #faf7fe;
+}
+.dt-table tbody tr[data-selected="true"] {
+  background: #f3ecfc;
+}
+.dt-table .data-table-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.15rem 0.35rem;
+  margin: -0.15rem -0.35rem;
+  min-height: 1.9rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: inherit;
+  border-radius: 0.45rem;
+}
+.dt-table .data-table-sort:hover {
+  background: #e5daf4;
+}
+.dt-sort-icon {
+  font-size: 0.78rem;
+  opacity: 0.72;
+}
+.dt-table thead th[aria-sort="ascending"] .dt-sort-icon,
+.dt-table thead th[aria-sort="descending"] .dt-sort-icon {
+  opacity: 1;
+  color: #4d3584;
+}
+.dt-empty-row td {
+  text-align: center;
+  padding: 1.5rem 1rem;
+  color: #635c78;
+}
+
+.dt-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  padding: 0.3rem 0.25rem;
+}
+.dt-page-info {
+  font-size: 0.82rem;
+  color: #5b5570;
+}
+.dt-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+}
+.dt-pagination button {
+  min-height: 2.05rem;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.82rem;
+  border-radius: 0.5rem;
+}
+.dt-page-numbers {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.dt-page-num {
+  min-width: 2.05rem;
+  text-align: center;
+}
+.dt-page-num.is-active {
+  background: #4e3b7a;
+  color: #ffffff;
+  border-color: #4e3b7a;
+  font-weight: 700;
+}
+.dt-page-ellipsis {
+  padding: 0 0.25rem;
+  color: #776f8f;
+}
+
+/* Responsive Table: ubah baris menjadi kartu key-value yang nyaman di tablet kecil & ponsel */
+@media (max-width: 52rem) {
+  .dt-toolbar-left,
+  .dt-toolbar-right {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .dt-search-control,
+  .dt-filter-control {
+    flex: 1 1 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .dt-mobile-select-all {
+    display: inline-flex;
+  }
+  .dt-mobile-sort {
+    display: block;
+    width: 100%;
+    max-width: 18rem;
+  }
+  .dt-scroll {
+    border: 0;
+    background: transparent;
+    overflow: visible;
+  }
+  .data-table .dt-table,
+  .dt-table tbody,
+  .dt-table tr,
+  .dt-table th,
+  .dt-table td {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  .dt-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .dt-table tbody {
+    display: grid;
+    gap: 0.7rem;
+  }
+  .dt-table tbody tr {
+    border: 1px solid #e2d8f0;
+    border-radius: 0.85rem;
+    background: #ffffff;
+    padding: 0.55rem 0.8rem;
+    box-shadow: 0 2px 6px rgba(45, 49, 66, 0.04);
+  }
+  .dt-table tbody tr[data-selected="true"] {
+    border-color: #9e82d8;
+    background: #f6f0fd;
+  }
+  .dt-table tbody th,
+  .dt-table tbody td {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.42rem 0;
+    border-bottom: 1px dashed #ece5f6;
+    text-align: right;
+  }
+  .dt-table tbody tr > *:last-child {
+    border-bottom: 0;
+  }
+  .dt-table tbody th::before,
+  .dt-table tbody td::before {
+    content: attr(data-label);
+    font-weight: 700;
+    font-size: 0.76rem;
+    color: #554c70;
+    text-align: left;
+    flex: 0 0 38%;
+    padding-top: 0.1rem;
+  }
+  .dt-table tbody td.data-table-check {
+    width: 100%;
+    text-align: right;
+    padding: 0.3rem 0 0.45rem;
+  }
+  .dt-table tbody td.dt-cell-actions {
+    white-space: normal;
+  }
+  .dt-table tbody td.dt-cell-actions .rbac-inline-actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .dt-empty-row td {
+    display: block;
+    text-align: center;
+  }
+  .dt-empty-row td::before {
+    content: none;
+  }
+  .dt-footer {
+    justify-content: center;
+  }
+}
+

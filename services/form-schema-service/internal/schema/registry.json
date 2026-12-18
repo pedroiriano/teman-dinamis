@@ -1,0 +1,262 @@
+[
+  {
+    "type": "text_short",
+    "label": "Teks pendek",
+    "category_order": 1,
+    "controls": [
+      "placeholder",
+      "format",
+      "pattern",
+      "mask",
+      "unique_value",
+      "min_length",
+      "max_length"
+    ],
+    "defaults": {
+      "max_length": 2000,
+      "format": "none"
+    }
+  },
+  {
+    "type": "text_long",
+    "label": "Teks panjang",
+    "category_order": 2,
+    "category_label": "Paragraf",
+    "controls": [
+      "placeholder",
+      "min_length",
+      "max_length",
+      "min_words",
+      "max_words"
+    ],
+    "defaults": {
+      "max_length": 10000
+    }
+  },
+  {
+    "type": "select_combo",
+    "label": "Pilihan dengan pencarian",
+    "category_order": 5,
+    "category_label": "Dropdown",
+    "controls": [
+      "multiple",
+      "searchable",
+      "min_choices",
+      "max_choices",
+      "option_source"
+    ],
+    "options": true,
+    "defaults": {
+      "searchable": true
+    }
+  },
+  {
+    "type": "radio_group",
+    "label": "Pilihan tunggal",
+    "category_order": 3,
+    "controls": [
+      "layout",
+      "allow_other"
+    ],
+    "options": true,
+    "defaults": {
+      "layout": "vertical"
+    }
+  },
+  {
+    "type": "checkbox_group",
+    "label": "Pilihan jamak",
+    "category_order": 4,
+    "category_label": "Kotak centang",
+    "controls": [
+      "min_choices",
+      "max_choices",
+      "select_all"
+    ],
+    "options": true,
+    "defaults": {
+      "min_choices": 0
+    }
+  },
+  {
+    "type": "number_currency",
+    "label": "Angka dan nominal",
+    "controls": [
+      "min",
+      "max",
+      "step",
+      "precision",
+      "currency"
+    ],
+    "defaults": {
+      "precision": 2,
+      "step": 0.01,
+      "currency": "IDR"
+    }
+  },
+  {
+    "type": "datetime_picker",
+    "label": "Tanggal dan waktu",
+    "categories": [
+      { "id": "datetime_picker", "label": "Tanggal", "order": 11, "mode": "date" },
+      { "id": "datetime_picker:time", "label": "Waktu atau durasi", "order": 12, "mode": "time" }
+    ],
+    "controls": [
+      "mode",
+      "min_date",
+      "max_date",
+      "excluded_dates",
+      "excluded_weekdays",
+      "timezone",
+      "min_duration_seconds",
+      "max_duration_seconds"
+    ],
+    "defaults": {
+      "mode": "date",
+      "timezone": "Asia/Jakarta"
+    }
+  },
+  {
+    "type": "rating_scale",
+    "label": "Rating dan skala",
+    "category_order": 8,
+    "category_label": "Rating",
+    "controls": [
+      "scale_max",
+      "left_label",
+      "right_label",
+      "appearance"
+    ],
+    "defaults": {
+      "scale_max": 5,
+      "appearance": "numeric"
+    }
+  },
+  {
+    "type": "file_attachment",
+    "label": "Lampiran berkas",
+    "category_order": 6,
+    "category_label": "Unggah berkas",
+    "controls": [
+      "mime_types",
+      "max_files",
+      "max_bytes"
+    ],
+    "defaults": {
+      "mime_types": [
+        "application/pdf",
+        "image/png",
+        "image/jpeg"
+      ],
+      "max_files": 1,
+      "max_bytes": 5242880
+    }
+  },
+  {
+    "type": "matrix_grid",
+    "label": "Matriks penilaian",
+    "category_order": 9,
+    "category_label": "Kisi pilihan tunggal",
+    "controls": ["unique_column"],
+    "matrix": true,
+    "defaults": {}
+  },
+  {
+    "type": "linear_scale",
+    "label": "Skala linear",
+    "category_order": 7,
+    "controls": ["scale_start", "scale_end", "left_label", "right_label"],
+    "defaults": { "scale_start": 1, "scale_end": 5 }
+  },
+  {
+    "type": "matrix_checkbox",
+    "label": "Kisi kotak centang",
+    "category_order": 10,
+    "controls": ["min_choices", "max_choices"],
+    "matrix": true,
+    "defaults": { "min_choices": 1 }
+  },
+  {
+    "type": "signature",
+    "label": "Tanda tangan visual",
+    "category_order": 13,
+    "controls": ["placeholder", "signature_methods"],
+    "defaults": { "signature_methods": ["draw", "png"] }
+  },
+  {
+    "type": "toggle",
+    "label": "Sakelar Ya/Tidak",
+    "category_order": 14,
+    "controls": ["left_label", "right_label"],
+    "defaults": { "left_label": "Tidak", "right_label": "Ya" }
+  },
+  {
+    "type": "counter",
+    "label": "Penghitung angka",
+    "category_order": 15,
+    "controls": ["min", "max", "step"],
+    "defaults": { "min": 0, "max": 1000, "step": 1 }
+  },
+  {
+    "type": "tags",
+    "label": "Tag / Kata kunci",
+    "category_order": 16,
+    "controls": ["placeholder", "max_choices"],
+    "defaults": { "max_choices": 10 }
+  },
+  {
+    "type": "slider",
+    "label": "Penggeser rentang",
+    "category_order": 17,
+    "controls": ["min", "max", "step", "left_label", "right_label"],
+    "defaults": { "min": 0, "max": 100, "step": 1 }
+  },
+  {
+    "type": "address",
+    "label": "Alamat terstruktur",
+    "category_order": 18,
+    "controls": ["placeholder"],
+    "defaults": {}
+  },
+  {
+    "type": "unique_numbering",
+    "label": "Nomor urut otomatis",
+    "category_order": 19,
+    "controls": ["prefix", "padding"],
+    "defaults": { "prefix": "REG", "padding": 5 }
+  },
+  {
+    "type": "code_scanner",
+    "label": "Pemindai QR / Barcode",
+    "category_order": 20,
+    "controls": ["placeholder", "max_length"],
+    "defaults": { "max_length": 500 }
+  },
+  {
+    "type": "gps_location",
+    "label": "Lokasi GPS",
+    "category_order": 21,
+    "controls": ["placeholder"],
+    "defaults": {}
+  },
+  {
+    "type": "audio",
+    "label": "Rekaman / Unggah audio",
+    "category_order": 22,
+    "controls": ["mime_types", "max_files", "max_bytes"],
+    "defaults": {
+      "mime_types": ["audio/webm", "audio/ogg", "audio/mpeg", "audio/mp4", "audio/wav"],
+      "max_files": 1,
+      "max_bytes": 10485760
+    }
+  },
+  {
+    "type": "rich_text",
+    "label": "Teks terformat (Markdown)",
+    "category_order": 23,
+    "controls": ["placeholder", "min_length", "max_length", "min_words", "max_words"],
+    "defaults": {
+      "max_length": 15000
+    }
+  }
+]

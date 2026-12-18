@@ -1,0 +1,1177 @@
+{
+  "draft": {
+    "fields": [
+      {
+        "config": {
+          "format": "nik16",
+          "max_length": 16,
+          "min_length": 16
+        },
+        "id": "00000000-0000-0000-0000-000000000001",
+        "label": "Sintetis text_short",
+        "required": true,
+        "type": "text_short"
+      },
+      {
+        "config": {
+          "max_length": 50,
+          "max_words": 5,
+          "min_length": 4,
+          "min_words": 2
+        },
+        "id": "00000000-0000-0000-0000-000000000002",
+        "label": "Sintetis text_long",
+        "required": true,
+        "type": "text_long"
+      },
+      {
+        "config": {
+          "max_choices": 2,
+          "min_choices": 1,
+          "multiple": true,
+          "searchable": true
+        },
+        "id": "00000000-0000-0000-0000-000000000003",
+        "label": "Sintetis select_combo",
+        "options": [
+          {
+            "id": "00000000-0000-0000-0000-00000000012d",
+            "label": "A"
+          },
+          {
+            "id": "00000000-0000-0000-0000-00000000012e",
+            "label": "B"
+          }
+        ],
+        "required": true,
+        "type": "select_combo"
+      },
+      {
+        "config": {
+          "allow_other": true,
+          "layout": "horizontal"
+        },
+        "id": "00000000-0000-0000-0000-000000000004",
+        "label": "Sintetis radio_group",
+        "options": [
+          {
+            "id": "00000000-0000-0000-0000-000000000191",
+            "label": "A"
+          },
+          {
+            "id": "00000000-0000-0000-0000-000000000192",
+            "label": "B"
+          }
+        ],
+        "required": true,
+        "type": "radio_group"
+      },
+      {
+        "config": {
+          "max_choices": 2,
+          "min_choices": 1,
+          "select_all": true
+        },
+        "id": "00000000-0000-0000-0000-000000000005",
+        "label": "Sintetis checkbox_group",
+        "options": [
+          {
+            "id": "00000000-0000-0000-0000-0000000001f5",
+            "label": "A"
+          },
+          {
+            "id": "00000000-0000-0000-0000-0000000001f6",
+            "label": "B"
+          }
+        ],
+        "required": true,
+        "type": "checkbox_group"
+      },
+      {
+        "config": {
+          "currency": "IDR",
+          "max": 1000000,
+          "min": 0,
+          "precision": 2,
+          "step": 0.25
+        },
+        "id": "00000000-0000-0000-0000-000000000006",
+        "label": "Sintetis number_currency",
+        "required": true,
+        "type": "number_currency"
+      },
+      {
+        "config": {
+          "excluded_dates": [
+            "2026-11-17"
+          ],
+          "excluded_weekdays": [
+            0
+          ],
+          "max_date": "2026-11-30T17:00",
+          "min_date": "2026-11-01T08:00",
+          "mode": "datetime",
+          "timezone": "Asia/Jakarta"
+        },
+        "id": "00000000-0000-0000-0000-000000000007",
+        "label": "Sintetis datetime_picker",
+        "required": true,
+        "type": "datetime_picker"
+      },
+      {
+        "config": {
+          "appearance": "stars",
+          "left_label": "Rendah",
+          "right_label": "Tinggi",
+          "scale_max": 10
+        },
+        "id": "00000000-0000-0000-0000-000000000008",
+        "label": "Sintetis rating_scale",
+        "required": true,
+        "type": "rating_scale"
+      },
+      {
+        "config": {
+          "max_bytes": 1024,
+          "max_files": 2,
+          "mime_types": [
+            "application/pdf",
+            "image/png"
+          ]
+        },
+        "id": "00000000-0000-0000-0000-000000000009",
+        "label": "Sintetis file_attachment",
+        "required": true,
+        "type": "file_attachment"
+      },
+      {
+        "columns": [
+          {
+            "id": "00000000-0000-0000-0000-00000000041b",
+            "label": "Baik"
+          },
+          {
+            "id": "00000000-0000-0000-0000-00000000041c",
+            "label": "Cukup"
+          }
+        ],
+        "config": {},
+        "id": "00000000-0000-0000-0000-00000000000a",
+        "label": "Sintetis matrix_grid",
+        "required": true,
+        "rows": [
+          {
+            "id": "00000000-0000-0000-0000-0000000003e9",
+            "label": "Aspek A"
+          },
+          {
+            "id": "00000000-0000-0000-0000-0000000003ea",
+            "label": "Aspek B"
+          }
+        ],
+        "type": "matrix_grid"
+      }
+    ],
+    "metadata": {
+      "description": "Data sintetis F2.2",
+      "document_code": "SYN-F22",
+      "owner_pic": "Tim sintetis"
+    },
+    "title": "Sepuluh tipe sintetis"
+  },
+  "suites": [
+    {
+      "cases": [
+        {
+          "answers": {
+            "00000000-0000-0000-0000-000000000001": "0000000000000001"
+          },
+          "name": "valid",
+          "valid": true
+        },
+        {
+          "answers": {
+            "00000000-0000-0000-0000-000000000001": "9999999999999999"
+          },
+          "name": "boundary",
+          "valid": true
+        },
+        {
+          "answers": {
+            "00000000-0000-0000-0000-000000000001": "123"
+          },
+          "name": "invalid",
+          "valid": false
+        }
+      ],
+      "compiled_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "00000000-0000-0000-0000-000000000001": {
+            "maxLength": 16,
+            "minLength": 16,
+            "pattern": "^[0-9]{16}$",
+            "title": "Sintetis text_short",
+            "type": "string",
+            "x-config": {
+              "format": "nik16",
+              "max_length": 16,
+              "min_length": 16
+            },
+            "x-field-type": "text_short"
+          }
+        },
+        "required": [
+          "00000000-0000-0000-0000-000000000001"
+        ],
+        "type": "object",
+        "x-domain-validation": "teman-dinamis/1"
+      },
+      "fields": [
+        {
+          "config": {
+            "format": "nik16",
+            "max_length": 16,
+            "min_length": 16
+          },
+          "id": "00000000-0000-0000-0000-000000000001",
+          "label": "Sintetis text_short",
+          "required": true,
+          "type": "text_short"
+        }
+      ],
+      "name": "text_short"
+    },
+    {
+      "cases": [
+        {
+          "answers": {
+            "00000000-0000-0000-0000-000000000002": "aman sekali"
+          },
+          "name": "valid",
+          "valid": true
+        },
+        {
+          "answers": {
+            "00000000-0000-0000-0000-000000000002": "satu dua tiga empat lima"
+          },
+          "name": "boundary",
+          "valid": true
+        },
+        {
+          "answers": {
+            "00000000-0000-0000-0000-000000000002": "satu"
+          },
+          "name": "invalid",
+          "valid": false
+        }
+      ],
+      "compiled_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "00000000-0000-0000-0000-000000000002": {
+            "maxLength": 50,
+            "minLength": 4,
+            "title": "Sintetis text_long",
+            "type": "string",
+            "x-config": {
+              "max_length": 50,
+              "max_words": 5,
+              "min_length": 4,
+              "min_words": 2
+            },
+            "x-field-type": "text_long"
+          }
+        },
+        "required": [
+          "00000000-0000-0000-0000-000000000002"
+        ],
+        "type": "object",
+        "x-domain-validation": "teman-dinamis/1"
+      },
+      "fields": [
+        {
+          "config": {
+            "max_length": 50,
+            "max_words": 5,
+            "min_length": 4,
+            "min_words": 2
+          },
+          "id": "00000000-0000-0000-0000-000000000002",
+          "label": "Sintetis text_long",
+          "required": true,
+          "type": "text_long"
+        }
+      ],
+      "name": "text_long"
+    },
+    {
+      "cases": [
+        {
+          "answers": {
+            "00000000-0000-0000-0000-000000000003": [
+              "00000000-0000-0000-0000-00000000012d"
+            ]
+          },
+          "name": "valid",
+          "valid": true
+        },
+        {
+          "answers": {
+            "00000000-0000-0000-0000-000000000003": [
+              "00000000-0000-0000-0000-00000000012d",
+              "00000000-0000-0000-0000-00000000012e"
+            ]
+          },
+          "name": "boundary",
+          "valid": true
+        },
+        {
+          "answers": {
+            "00000000-0000-0000-0000-000000000003": [
+              "00000000-0000-0000-0000-00000000012f"
+            ]
+          },
+          "name": "invalid",
+          "valid": false
+        }
+      ],
+      "compiled_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "00000000-0000-0000-0000-000000000003": {
+            "items": {
+              "enum": [
+                "00000000-0000-0000-0000-00000000012d",
+                "00000000-0000-0000-0000-00000000012e"
+              ],
+              "type": "string"
+            },
+            "maxItems": 2,
+            "minItems": 1,
+            "title": "Sintetis select_combo",
+            "type": "array",
+            "uniqueItems": true,
+            "x-config": {
+              "max_choices": 2,
+              "min_choices": 1,
+              "multiple": true,
+              "searchable": true
+            },
+            "x-field-type": "select_combo"
+          }
+        },
+        "required": [
+          "00000000-0000-0000-0000-000000000003"
+        ],
+        "type": "object",
+        "x-domain-validation": "teman-dinamis/1"
+      },
+      "fields": [
+        {
+          "config": {
+            "max_choices": 2,
+            "min_choices": 1,
+            "multiple": true,
+            "searchable": true
+          },
+          "id": "00000000-0000-0000-0000-000000000003",
+          "label": "Sintetis select_combo",
+          "options": [
+            {
+              "id": "00000000-0000-0000-0000-00000000012d",
+              "label": "A"
+            },
+            {
+              "id": "00000000-0000-0000-0000-00000000012e",
+              "label": "B"
+            }
+          ],
+          "required": true,
+          "type": "select_combo"
+        }
+      ],
+      "name": "select_combo"
+    },
+    {
+      "cases": [
+        {
+          "answers": {
+            "00000000-0000-0000-0000-000000000004": "00000000-0000-0000-0000-000000000191"
+          },
+          "name": "valid",
+          "valid": true
+        },
+        {
+          "answers": {
+            "00000000-0000-0000-0000-000000000004": {
+              "other": "Lainnya"
+            }
+          },
+          "name": "boundary",
+          "valid": true
+        },
+        {
+          "answers": {
+            "00000000-0000-0000-0000-000000000004": {
+              "other": ""
+            }
+          },
+          "name": "invalid",
+          "valid": false
+        },
+        {
+          "name": "invalid-whitespace-other",
+          "valid": false,
+          "answers": {
+            "00000000-0000-0000-0000-000000000004": {
+              "other": " "
+            }
+          }
+        }
+      ],
+      "compiled_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "00000000-0000-0000-0000-000000000004": {
+            "oneOf": [
+              {
+                "enum": [
+                  "00000000-0000-0000-0000-000000000191",
+                  "00000000-0000-0000-0000-000000000192"
+                ],
+                "type": "string"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "other": {
+                    "maxLength": 2000,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "other"
+                ],
+                "type": "object"
+              }
+            ],
+            "title": "Sintetis radio_group",
+            "x-config": {
+              "allow_other": true,
+              "layout": "horizontal"
+            },
+            "x-field-type": "radio_group"
+          }
+        },
+        "required": [
+          "00000000-0000-0000-0000-000000000004"
+        ],
+        "type": "object",
+        "x-domain-validation": "teman-dinamis/1"
+      },
+      "fields": [
+        {
+          "config": {
+            "allow_other": true,
+            "layout": "horizontal"
+          },
+          "id": "00000000-0000-0000-0000-000000000004",
+          "label": "Sintetis radio_group",
+          "options": [
+            {
+              "id": "00000000-0000-0000-0000-000000000191",
+              "label": "A"
+            },
+            {
+              "id": "00000000-0000-0000-0000-000000000192",
+              "label": "B"
+            }
+          ],
+          "required": true,
+          "type": "radio_group"
+        }
+      ],
+      "name": "radio_group"
+    },
+    {
+      "cases": [
+        {
+          "answers": {
+            "00000000-0000-0000-0000-000000000005": [
+              "00000000-0000-0000-0000-0000000001f5"
+            ]
+          },
+          "name": "valid",
+          "valid": true
+        },
+        {
+          "answers": {
+            "00000000-0000-0000-0000-000000000005": [
+              "00000000-0000-0000-0000-0000000001f5",
+              "00000000-0000-0000-0000-0000000001f6"
+            ]
+          },
+          "name": "boundary",
+          "valid": true
+        },
+        {
+          "answers": {
+            "00000000-0000-0000-0000-000000000005": [
+              "00000000-0000-0000-0000-0000000001f5",
+              "00000000-0000-0000-0000-0000000001f5"
+            ]
+          },
+          "name": "invalid",
+          "valid": false
+        }
+      ],
+      "compiled_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "00000000-0000-0000-0000-000000000005": {
+            "items": {
+              "enum": [
+                "00000000-0000-0000-0000-0000000001f5",
+                "00000000-0000-0000-0000-0000000001f6"
+              ],
+              "type": "string"
+            },
+            "maxItems": 2,
+            "minItems": 1,
+            "title": "Sintetis checkbox_group",
+            "type": "array",
+            "uniqueItems": true,
+            "x-config": {
+              "max_choices": 2,
+              "min_choices": 1,
+              "select_all": true
+            },
+            "x-field-type": "checkbox_group"
+          }
+        },
+        "required": [
+          "00000000-0000-0000-0000-000000000005"
+        ],
+        "type": "object",
+        "x-domain-validation": "teman-dinamis/1"
+      },
+      "fields": [
+        {
+          "config": {
+            "max_choices": 2,
+            "min_choices": 1,
+            "select_all": true
+          },
+          "id": "00000000-0000-0000-0000-000000000005",
+          "label": "Sintetis checkbox_group",
+          "options": [
+            {
+              "id": "00000000-0000-0000-0000-0000000001f5",
+              "label": "A"
+            },
+            {
+              "id": "00000000-0000-0000-0000-0000000001f6",
+              "label": "B"
+            }
+          ],
+          "required": true,
+          "type": "checkbox_group"
+        }
+      ],
+      "name": "checkbox_group"
+    },
+    {
+      "cases": [
+        {
+          "answers": {
+            "00000000-0000-0000-0000-000000000006": 25.5
+          },
+          "name": "valid",
+          "valid": true
+        },
+        {
+          "answers": {
+            "00000000-0000-0000-0000-000000000006": 1000000
+          },
+          "name": "boundary",
+          "valid": true
+        },
+        {
+          "answers": {
+            "00000000-0000-0000-0000-000000000006": 25.501
+          },
+          "name": "invalid",
+          "valid": false
+        }
+      ],
+      "compiled_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "00000000-0000-0000-0000-000000000006": {
+            "allOf": [
+              {
+                "multipleOf": 0.25
+              }
+            ],
+            "maximum": 1000000,
+            "minimum": 0,
+            "multipleOf": 0.01,
+            "title": "Sintetis number_currency",
+            "type": "number",
+            "x-config": {
+              "currency": "IDR",
+              "max": 1000000,
+              "min": 0,
+              "precision": 2,
+              "step": 0.25
+            },
+            "x-field-type": "number_currency"
+          }
+        },
+        "required": [
+          "00000000-0000-0000-0000-000000000006"
+        ],
+        "type": "object",
+        "x-domain-validation": "teman-dinamis/1"
+      },
+      "fields": [
+        {
+          "config": {
+            "currency": "IDR",
+            "max": 1000000,
+            "min": 0,
+            "precision": 2,
+            "step": 0.25
+          },
+          "id": "00000000-0000-0000-0000-000000000006",
+          "label": "Sintetis number_currency",
+          "required": true,
+          "type": "number_currency"
+        }
+      ],
+      "name": "number_currency"
+    },
+    {
+      "cases": [
+        {
+          "answers": {
+            "00000000-0000-0000-0000-000000000007": {
+              "date": "2026-11-16",
+              "time": "09:00",
+              "timezone": "Asia/Jakarta"
+            }
+          },
+          "name": "valid",
+          "valid": true
+        },
+        {
+          "answers": {
+            "00000000-0000-0000-0000-000000000007": {
+              "date": "2026-11-30",
+              "time": "17:00",
+              "timezone": "Asia/Jakarta"
+            }
+          },
+          "name": "boundary",
+          "valid": true
+        },
+        {
+          "answers": {
+            "00000000-0000-0000-0000-000000000007": {
+              "date": "2026-11-17",
+              "time": "09:00",
+              "timezone": "Asia/Jakarta"
+            }
+          },
+          "name": "invalid",
+          "valid": false
+        }
+      ],
+      "compiled_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "00000000-0000-0000-0000-000000000007": {
+            "additionalProperties": false,
+            "properties": {
+              "date": {
+                "format": "date",
+                "type": "string"
+              },
+              "time": {
+                "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+                "type": "string"
+              },
+              "timezone": {
+                "const": "Asia/Jakarta"
+              }
+            },
+            "required": [
+              "date",
+              "time",
+              "timezone"
+            ],
+            "title": "Sintetis datetime_picker",
+            "type": "object",
+            "x-config": {
+              "excluded_dates": [
+                "2026-11-17"
+              ],
+              "excluded_weekdays": [
+                0
+              ],
+              "max_date": "2026-11-30T17:00",
+              "min_date": "2026-11-01T08:00",
+              "mode": "datetime",
+              "timezone": "Asia/Jakarta"
+            },
+            "x-field-type": "datetime_picker"
+          }
+        },
+        "required": [
+          "00000000-0000-0000-0000-000000000007"
+        ],
+        "type": "object",
+        "x-domain-validation": "teman-dinamis/1"
+      },
+      "fields": [
+        {
+          "config": {
+            "excluded_dates": [
+              "2026-11-17"
+            ],
+            "excluded_weekdays": [
+              0
+            ],
+            "max_date": "2026-11-30T17:00",
+            "min_date": "2026-11-01T08:00",
+            "mode": "datetime",
+            "timezone": "Asia/Jakarta"
+          },
+          "id": "00000000-0000-0000-0000-000000000007",
+          "label": "Sintetis datetime_picker",
+          "required": true,
+          "type": "datetime_picker"
+        }
+      ],
+      "name": "datetime_picker"
+    },
+    {
+      "cases": [
+        {
+          "answers": {
+            "00000000-0000-0000-0000-000000000008": 5
+          },
+          "name": "valid",
+          "valid": true
+        },
+        {
+          "answers": {
+            "00000000-0000-0000-0000-000000000008": 10
+          },
+          "name": "boundary",
+          "valid": true
+        },
+        {
+          "answers": {
+            "00000000-0000-0000-0000-000000000008": 11
+          },
+          "name": "invalid",
+          "valid": false
+        }
+      ],
+      "compiled_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "00000000-0000-0000-0000-000000000008": {
+            "maximum": 10,
+            "minimum": 1,
+            "title": "Sintetis rating_scale",
+            "type": "integer",
+            "x-config": {
+              "appearance": "stars",
+              "left_label": "Rendah",
+              "right_label": "Tinggi",
+              "scale_max": 10
+            },
+            "x-field-type": "rating_scale"
+          }
+        },
+        "required": [
+          "00000000-0000-0000-0000-000000000008"
+        ],
+        "type": "object",
+        "x-domain-validation": "teman-dinamis/1"
+      },
+      "fields": [
+        {
+          "config": {
+            "appearance": "stars",
+            "left_label": "Rendah",
+            "right_label": "Tinggi",
+            "scale_max": 10
+          },
+          "id": "00000000-0000-0000-0000-000000000008",
+          "label": "Sintetis rating_scale",
+          "required": true,
+          "type": "rating_scale"
+        }
+      ],
+      "name": "rating_scale"
+    },
+    {
+      "cases": [
+        {
+          "answers": {
+            "00000000-0000-0000-0000-000000000009": [
+              {
+                "id": "00000000-0000-0000-0000-000000002332",
+                "mime": "application/pdf",
+                "name": "sintetis.pdf",
+                "size": 100
+              }
+            ]
+          },
+          "name": "valid",
+          "valid": true
+        },
+        {
+          "answers": {
+            "00000000-0000-0000-0000-000000000009": [
+              {
+                "id": "00000000-0000-0000-0000-000000002333",
+                "mime": "application/pdf",
+                "name": "batas.pdf",
+                "size": 1024
+              },
+              {
+                "id": "00000000-0000-0000-0000-000000002334",
+                "mime": "image/png",
+                "name": "batas.png",
+                "size": 1024
+              }
+            ]
+          },
+          "name": "boundary",
+          "valid": true
+        },
+        {
+          "answers": {
+            "00000000-0000-0000-0000-000000000009": [
+              {
+                "id": "00000000-0000-0000-0000-000000002335",
+                "mime": "application/octet-stream",
+                "name": "tidak-valid.exe",
+                "size": 1025
+              }
+            ]
+          },
+          "name": "invalid",
+          "valid": false
+        }
+      ],
+      "compiled_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "00000000-0000-0000-0000-000000000009": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                "mime": {
+                  "enum": [
+                    "application/pdf",
+                    "image/png"
+                  ],
+                  "type": "string"
+                },
+                "name": {
+                  "maxLength": 255,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "size": {
+                  "maximum": 1024,
+                  "minimum": 1,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "mime",
+                "size"
+              ],
+              "type": "object"
+            },
+            "maxItems": 2,
+            "minItems": 1,
+            "title": "Sintetis file_attachment",
+            "type": "array",
+            "uniqueItems": true,
+            "x-config": {
+              "max_bytes": 1024,
+              "max_files": 2,
+              "mime_types": [
+                "application/pdf",
+                "image/png"
+              ]
+            },
+            "x-field-type": "file_attachment"
+          }
+        },
+        "required": [
+          "00000000-0000-0000-0000-000000000009"
+        ],
+        "type": "object",
+        "x-domain-validation": "teman-dinamis/1"
+      },
+      "fields": [
+        {
+          "config": {
+            "max_bytes": 1024,
+            "max_files": 2,
+            "mime_types": [
+              "application/pdf",
+              "image/png"
+            ]
+          },
+          "id": "00000000-0000-0000-0000-000000000009",
+          "label": "Sintetis file_attachment",
+          "required": true,
+          "type": "file_attachment"
+        }
+      ],
+      "name": "file_attachment"
+    },
+    {
+      "cases": [
+        {
+          "answers": {
+            "00000000-0000-0000-0000-00000000000a": {
+              "00000000-0000-0000-0000-0000000003e9": "00000000-0000-0000-0000-00000000041b",
+              "00000000-0000-0000-0000-0000000003ea": "00000000-0000-0000-0000-00000000041c"
+            }
+          },
+          "name": "valid",
+          "valid": true
+        },
+        {
+          "answers": {
+            "00000000-0000-0000-0000-00000000000a": {
+              "00000000-0000-0000-0000-0000000003e9": "00000000-0000-0000-0000-00000000041c",
+              "00000000-0000-0000-0000-0000000003ea": "00000000-0000-0000-0000-00000000041c"
+            }
+          },
+          "name": "boundary",
+          "valid": true
+        },
+        {
+          "answers": {
+            "00000000-0000-0000-0000-00000000000a": {
+              "00000000-0000-0000-0000-0000000003e9": "00000000-0000-0000-0000-00000000041b"
+            }
+          },
+          "name": "invalid",
+          "valid": false
+        }
+      ],
+      "compiled_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "00000000-0000-0000-0000-00000000000a": {
+            "additionalProperties": false,
+            "minProperties": 1,
+            "properties": {
+              "00000000-0000-0000-0000-0000000003e9": {
+                "enum": [
+                  "00000000-0000-0000-0000-00000000041b",
+                  "00000000-0000-0000-0000-00000000041c"
+                ],
+                "type": "string"
+              },
+              "00000000-0000-0000-0000-0000000003ea": {
+                "enum": [
+                  "00000000-0000-0000-0000-00000000041b",
+                  "00000000-0000-0000-0000-00000000041c"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "00000000-0000-0000-0000-0000000003e9",
+              "00000000-0000-0000-0000-0000000003ea"
+            ],
+            "title": "Sintetis matrix_grid",
+            "type": "object",
+            "x-config": {},
+            "x-field-type": "matrix_grid"
+          }
+        },
+        "required": [
+          "00000000-0000-0000-0000-00000000000a"
+        ],
+        "type": "object",
+        "x-domain-validation": "teman-dinamis/1"
+      },
+      "fields": [
+        {
+          "columns": [
+            {
+              "id": "00000000-0000-0000-0000-00000000041b",
+              "label": "Baik"
+            },
+            {
+              "id": "00000000-0000-0000-0000-00000000041c",
+              "label": "Cukup"
+            }
+          ],
+          "config": {},
+          "id": "00000000-0000-0000-0000-00000000000a",
+          "label": "Sintetis matrix_grid",
+          "required": true,
+          "rows": [
+            {
+              "id": "00000000-0000-0000-0000-0000000003e9",
+              "label": "Aspek A"
+            },
+            {
+              "id": "00000000-0000-0000-0000-0000000003ea",
+              "label": "Aspek B"
+            }
+          ],
+          "type": "matrix_grid"
+        }
+      ],
+      "name": "matrix_grid"
+    },
+    {
+      "cases": [
+        {
+          "answers": {},
+          "name": "inactive",
+          "valid": true
+        },
+        {
+          "answers": {
+            "00000000-0000-0000-0000-00000000000b": "ya",
+            "00000000-0000-0000-0000-00000000000c": "isi"
+          },
+          "name": "active",
+          "valid": true
+        },
+        {
+          "answers": {
+            "00000000-0000-0000-0000-00000000000b": "ya"
+          },
+          "name": "missing-required",
+          "valid": false
+        },
+        {
+          "answers": {
+            "00000000-0000-0000-0000-00000000000b": "tidak",
+            "00000000-0000-0000-0000-00000000000c": "isi"
+          },
+          "name": "hidden-answer",
+          "valid": false
+        }
+      ],
+      "compiled_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "else": {
+              "not": {
+                "required": [
+                  "00000000-0000-0000-0000-00000000000c"
+                ]
+              }
+            },
+            "if": {
+              "properties": {
+                "00000000-0000-0000-0000-00000000000b": {
+                  "const": "ya"
+                }
+              },
+              "required": [
+                "00000000-0000-0000-0000-00000000000b"
+              ]
+            },
+            "then": {
+              "required": [
+                "00000000-0000-0000-0000-00000000000c"
+              ]
+            }
+          }
+        ],
+        "properties": {
+          "00000000-0000-0000-0000-00000000000b": {
+            "maxLength": 20,
+            "minLength": 0,
+            "title": "Pemicu",
+            "type": "string",
+            "x-config": {
+              "format": "none",
+              "max_length": 20
+            },
+            "x-field-type": "text_short"
+          },
+          "00000000-0000-0000-0000-00000000000c": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Wajib kondisional",
+            "type": "string",
+            "x-config": {
+              "format": "none",
+              "max_length": 2000
+            },
+            "x-field-type": "text_short"
+          }
+        },
+        "type": "object",
+        "x-domain-validation": "teman-dinamis/1"
+      },
+      "fields": [
+        {
+          "config": {
+            "format": "none",
+            "max_length": 20
+          },
+          "id": "00000000-0000-0000-0000-00000000000b",
+          "label": "Pemicu",
+          "required": false,
+          "type": "text_short"
+        },
+        {
+          "condition": {
+            "field_id": "00000000-0000-0000-0000-00000000000b",
+            "operator": "equals",
+            "value": "ya"
+          },
+          "config": {},
+          "id": "00000000-0000-0000-0000-00000000000c",
+          "label": "Wajib kondisional",
+          "required": true,
+          "type": "text_short"
+        }
+      ],
+      "name": "conditional"
+    }
+  ],
+  "version": 1
+}

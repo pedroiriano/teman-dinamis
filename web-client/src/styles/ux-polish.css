@@ -1,0 +1,8 @@
+/* Manifest CSS Bright Botanical Pastel terstruktur per domain (Paket 4).
+ * Urutan @import mempertahankan cascade identik dengan berkas monolitik sebelumnya. */
+@import './polish/01-layout-navigation.css';
+@import './polish/02-respondent-editor.css';
+@import './polish/03-pdp-compliance.css';
+@import './polish/04-datatable.css';
+@import './polish/05-select2-extensions.css';
+@import './polish/06-quiz-grading-polish.css';
