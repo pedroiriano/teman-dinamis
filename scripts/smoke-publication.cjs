@@ -108,6 +108,21 @@ async function main(){
   await new Promise(done=>consumer.listen(0,'0.0.0.0',done));
   const port=consumer.address().port;
   const input=structuredClone(schema.draft);input.metadata.owner_pic='PRIVATE_PIC_SENTINEL';
+  input.metadata.pdp_declaration={
+    purpose:'Pengujian publikasi mandiri R1.2 sintetis menggunakan fixture F2.2.',
+    legal_basis:'PUBLIC_SERVICE_TASK',
+    retention_days:90,
+    controller_unit_label:'Unit A Sintetis',
+    privacy_contact:'ppid@depok.go.id',
+  };
+  const creatorId=query("SELECT id FROM iam.accounts WHERE email='"+creator.email+"'");
+  assertStatus(await api('/api/iam/entities/'+fixture.entity+'/rbac/roles',owner.cookie,'POST',{
+    code:'ROLE_R12_PDP',name:'Operator PDP R1.2',description:'Izin PDP untuk publikasi fixture F2.2 pada R1.2',
+    scope_type:'UNIT',permissions:['form:create','pdp:collect:general','pdp:collect:specific'],
+  }),201,'create R1.2 PDP role');
+  assertStatus(await api('/api/iam/entities/'+fixture.entity+'/rbac/assignments',owner.cookie,'POST',{
+    account_id:creatorId,role:'ROLE_R12_PDP',unit_id:fixture.unit1,
+  }),201,'assign R1.2 PDP role');
   const ordinary=(await api('/api/iam/entities/'+fixture.entity+'/access?unit='+fixture.unit1,creator.cookie)).data;
   assert(ordinary.permissions.includes('form:create'));
   assert(!ordinary.permissions.includes('form:publish:approve'));
@@ -246,6 +261,9 @@ async function main(){
  }finally{
   if(consumer){consumer.closeAllConnections();await new Promise(done=>consumer.close(done));}
   query("BEGIN; DELETE FROM form_schema.drafts WHERE entity_id IN ('"+fixture.entity+"','"+fixture.other+"'); "+
+   "DELETE FROM iam.assignments WHERE entity_id IN ('"+fixture.entity+"','"+fixture.other+"'); "+
+   "DELETE FROM iam.role_definitions WHERE entity_id IN ('"+fixture.entity+"','"+fixture.other+"'); "+
+   "DELETE FROM iam.rbac_audit_logs WHERE entity_id IN ('"+fixture.entity+"','"+fixture.other+"'); "+
    "DELETE FROM iam.accounts WHERE email IN ("+accounts.map(a=>"'"+a.email+"'").join(',')+"); "+
    "DELETE FROM iam.units WHERE entity_id IN ('"+fixture.entity+"','"+fixture.other+"'); "+
    "DELETE FROM iam.entities WHERE id IN ('"+fixture.entity+"','"+fixture.other+"'); COMMIT;");
